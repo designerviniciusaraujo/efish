@@ -1,0 +1,111 @@
+   
+<style>
+  .minimal .user-content-box,
+  .minimal #logo {
+    display: none;
+  }
+
+  @media(max-width:1000px){
+    nav#horizontal-nav,div#userMenuBtn{
+      display: none !important;
+    }
+  }
+</style>
+
+<!-- Header -->
+<div id="headerContainer" class="absolute"></div>
+
+ 
+
+
+<!-- CONTEÚDO DO HEADER -->
+
+
+
+    <!-- NAVBAR -->
+    <header class="theme-panel rounded-none border-x-0 border-t-0">
+        <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+<button
+data-auth="logged"
+      onclick="toggleSidebar()"
+      class="text-white/45 transition hover:text-white"
+    >
+
+      <i
+        id="sidebarToggleIcon"
+        data-lucide="menu"
+        class="h-4 w-4"
+      ></i>
+
+    </button>
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold">
+                     <a href="./">
+
+      <img
+        
+        src="assets/images/ft-logo.png"
+        alt="Logo"
+      >
+
+    </a>
+
+                </div>
+
+                <strong class="text-lg">Machine</strong>
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                
+
+                <button
+                    data-theme-toggle
+                    onclick="toggleTheme()"
+                    class="theme-button-secondary w-11 h-11 flex items-center justify-center"
+                >🌙</button>
+<button
+data-auth="logged"
+      data-logout
+      type="button"
+      class="
+       
+      "
+    >
+
+    
+      <p class="text-xs text-muted uppercase tracking-wider">
+                   sair
+                </p>
+
+    </button>
+
+  <!-- NÃO LOGADO -->
+<a
+  href="./auth/"
+    data-auth="guest"
+  class="group relative inline-flex h-[42px] items-center no-underline"
+>
+  <span
+    class="absolute inset-0 rounded-[11px] bg-[#0b2cff] -skew-x-[14deg]"
+  ></span>
+
+  <span class="relative z-10 flex h-full items-center gap-3 px-3">
+    <span class="text-[14px] font-light leading-none text-white">
+      Entrar
+    </span>
+
+    <span
+      class="flex h-[28px] w-[28px] shrink-0 items-center justify-center
+             rounded-[7px] bg-black"
+    >
+      <i data-lucide="arrow-up-right" class="h-4 w-4 stroke-[2]"></i>
+    </span>
+  </span>
+</a>
+
+            </div>
+
+        </div>
+    </header>
+
