@@ -1,70 +1,390 @@
 
-// ===============================
-// THEME SYSTEM
-// DEFAULT: LIGHT
-// ===============================
+import { auth, db } from "../../firebase/config.js";
 
-const root = document.documentElement;
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Atualizar todos os botões
-function updateThemeIcon() {
+import {
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const isDark = root.classList.contains('dark');
+// =====================================
+// CONFIGURAÇÕES
+// =====================================
 
-    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+// Identifica qual página está utilizando o tema
+const SITE_TEMA = document.body?.dataset.pagina === "hub"
+    ? "hub"
+    : "index";
 
-        btn.textContent = isDark ? '☀️' : '🌙';
+// Preferência padrão de cada página
+const TEMA_PADRAO = SITE_TEMA === "hub"
+    ? {
+        tema: "claro",
+        cor: "branco"
+    }
+    : {
+        tema: "escuro",
+        cor: "cinza"
+    };
 
-        btn.setAttribute(
-            'aria-label',
-            isDark ? 'Ativar tema claro' : 'Ativar tema escuro'
+// Documento independente para cada página
+function referenciaTema(uid) {
+    return doc(
+        db,
+        "userPreferences",
+        `${uid}_${SITE_TEMA}`
+    );
+}
+
+const CORES_VALIDAS = {
+    escuro: ["preto", "cinza", "grafite"],
+    claro: ["branco", "cinza", "slate"]
+};
+
+let temaAtual = { ...TEMA_PADRAO };
+let usuarioAtual = null;
+let alteracaoLocal = 0;
+
+// =====================================
+// APLICAR TEMA
+// =====================================
+
+function aplicarTema(tema, cor) {
+
+    if (!CORES_VALIDAS[tema]) {
+        tema = TEMA_PADRAO.tema;
+    }
+
+    if (!CORES_VALIDAS[tema].includes(cor)) {
+        cor = "cinza";
+    }
+
+    temaAtual = { tema, cor };
+
+    document.documentElement.dataset.tema = tema;
+    document.documentElement.dataset.cor = cor;
+
+    if (document.body) {
+        document.body.dataset.tema = tema;
+        document.body.dataset.cor = cor;
+    }
+
+    atualizarInterface();
+}
+
+// =====================================
+// ATUALIZAR INTERFACE
+// =====================================
+
+function atualizarInterface() {
+
+    document.querySelectorAll("[data-acao='alternar-tema']")
+        .forEach(botao => {
+            botao.setAttribute(
+                "aria-label",
+                temaAtual.tema === "escuro"
+                    ? "Ativar tema claro"
+                    : "Ativar tema escuro"
+            );
+        });
+
+    document.querySelectorAll("[data-acao-tema]").forEach(botao => {
+        botao.classList.toggle(
+            "active",
+            botao.dataset.acaoTema === temaAtual.tema
         );
+    });
 
-        btn.setAttribute(
-            'title',
-            isDark ? 'Tema claro' : 'Tema escuro'
+    document.querySelectorAll("[data-acao-cor]").forEach(botao => {
+        botao.classList.toggle(
+            "active",
+            botao.dataset.acaoCor === temaAtual.cor
         );
+    });
 
+    const darkButton = document.getElementById("darkChoice");
+    const lightButton = document.getElementById("lightChoice");
+
+    darkButton?.classList.toggle("active", temaAtual.tema === "escuro");
+    lightButton?.classList.toggle("active", temaAtual.tema === "claro");
+
+    const selectionLabel = document.getElementById("selectionLabel");
+    const toneLabel = document.getElementById("toneLabel");
+    const toneDescription = document.getElementById("toneDescription");
+
+    const nomes = {
+        preto: "Preto",
+        cinza: "Cinza",
+        grafite: "Grafite",
+        branco: "Branco",
+        slate: "Slate"
+    };
+
+    if (selectionLabel) {
+        selectionLabel.textContent =
+            temaAtual.tema === "escuro" ? "Tema escuro" : "Tema claro";
+    }
+
+    if (toneLabel) {
+        toneLabel.textContent = nomes[temaAtual.cor];
+    }
+
+    if (toneDescription) {
+        toneDescription.textContent =
+            temaAtual.tema === "escuro"
+                ? "Paleta escura selecionada."
+                : "Paleta clara selecionada.";
+    }
+
+    document.querySelectorAll("#swatches [data-cor]").forEach(botao => {
+        botao.classList.toggle(
+            "active",
+            botao.dataset.cor === temaAtual.cor
+        );
     });
 }
 
-// Carregar tema
-function loadTheme() {
+// =====================================
+// STATUS
+// =====================================
 
-    const savedTheme = localStorage.getItem('theme');
+function atualizarStatus(mensagem, erro = false) {
 
-    root.classList.remove('dark', 'light');
+    const elemento = document.getElementById("saveStatus");
 
-    // Light como padrão
-    if (savedTheme === 'dark') {
-        root.classList.add('dark');
-    } else {
-        root.classList.add('light');
-    }
+    if (!elemento) return;
 
-    updateThemeIcon();
+    elemento.textContent = mensagem;
+    elemento.classList.toggle("error", erro);
 }
 
-// Alternar tema
-function toggleTheme() {
+// =====================================
+// SALVAR PREFERÊNCIA
+// =====================================
 
-    const isDark = root.classList.contains('dark');
+async function salvarTema() {
 
-    root.classList.remove('dark', 'light');
-
-    if (isDark) {
-        root.classList.add('light');
-        localStorage.setItem('theme', 'light');
-    } else {
-        root.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
+    if (!usuarioAtual) {
+        atualizarStatus("Entre na sua conta para salvar.", true);
+        return;
     }
 
-    updateThemeIcon();
+    try {
+
+        atualizarStatus("Salvando...");
+
+        await setDoc(
+            referenciaTema(usuarioAtual.uid),
+            {
+                uid: usuarioAtual.uid,
+                site: SITE_TEMA,
+                tema: {
+                    tema: temaAtual.tema,
+                    cor: temaAtual.cor
+                },
+                updatedAt: serverTimestamp()
+            },
+            { merge: true }
+        );
+
+        atualizarStatus("Preferência salva.");
+
+    } catch (error) {
+
+        console.error("Erro ao salvar tema:", error);
+        atualizarStatus("Erro ao salvar preferência.", true);
+    }
 }
 
-// Disponibilizar globalmente
-window.toggleTheme = toggleTheme;
+// =====================================
+// CARREGAR PREFERÊNCIA
+// =====================================
 
-// Inicializar imediatamente
-loadTheme();
+async function carregarTema(usuario) {
+
+    if (!usuario) return;
+
+    const versaoAtual = alteracaoLocal;
+
+    try {
+
+        const referencia = referenciaTema(usuario.uid);
+        const resultado = await getDoc(referencia);
+
+        if (versaoAtual !== alteracaoLocal) return;
+
+        if (resultado.exists()) {
+
+            const dados = resultado.data();
+            const preferencia = dados.tema || {};
+
+            aplicarTema(
+                preferencia.tema || TEMA_PADRAO.tema,
+                preferencia.cor || TEMA_PADRAO.cor
+            );
+
+        } else {
+
+            aplicarTema(TEMA_PADRAO.tema, TEMA_PADRAO.cor);
+        }
+
+    } catch (error) {
+
+        console.error("Erro ao carregar tema:", error);
+        aplicarTema(TEMA_PADRAO.tema, TEMA_PADRAO.cor);
+    }
+}
+
+// =====================================
+// SELECIONAR TEMA
+// =====================================
+
+async function selecionarTema(tema) {
+
+    if (!CORES_VALIDAS[tema]) return;
+
+    alteracaoLocal++;
+
+    const cor = CORES_VALIDAS[tema].includes(temaAtual.cor)
+        ? temaAtual.cor
+        : "cinza";
+
+    aplicarTema(tema, cor);
+
+    await salvarTema();
+}
+
+// =====================================
+// SELECIONAR COR
+// =====================================
+
+async function selecionarCor(cor) {
+
+    let tema = temaAtual.tema;
+
+    if (["preto", "grafite"].includes(cor)) {
+        tema = "escuro";
+    }
+
+    if (["branco", "slate"].includes(cor)) {
+        tema = "claro";
+    }
+
+    if (!CORES_VALIDAS[tema].includes(cor)) return;
+
+    alteracaoLocal++;
+
+    aplicarTema(tema, cor);
+
+    await salvarTema();
+}
+
+// =====================================
+// RESTAURAR PADRÃO
+// =====================================
+
+async function restaurarPadrao() {
+
+    alteracaoLocal++;
+
+    aplicarTema(
+        TEMA_PADRAO.tema,
+        TEMA_PADRAO.cor
+    );
+
+    await salvarTema();
+}
+
+// =====================================
+// EVENTOS GLOBAIS
+// =====================================
+
+document.addEventListener("click", async event => {
+
+    // Botões independentes dos componentes
+    const botaoAcao = event.target.closest("[data-acao]");
+    const acao = botaoAcao?.dataset.acao;
+
+    if (acao === "alternar-tema") {
+
+        const novoTema = temaAtual.tema === "escuro"
+            ? "claro"
+            : "escuro";
+
+        await selecionarTema(novoTema);
+
+        return;
+    }
+
+    if (acao === "restaurar-tema") {
+
+        if (usuarioAtual) {
+            alteracaoLocal++;
+            await carregarTema(usuarioAtual);
+        } else {
+            aplicarTema(TEMA_PADRAO.tema, TEMA_PADRAO.cor);
+        }
+
+        return;
+    }
+
+    // Botões da página de configuração
+    const darkButton = event.target.closest("#darkChoice");
+    const lightButton = event.target.closest("#lightChoice");
+    const resetButton = event.target.closest("#resetBtn");
+    const swatch = event.target.closest("#swatches [data-cor]");
+
+    if (darkButton) {
+        await selecionarTema("escuro");
+        return;
+    }
+
+    if (lightButton) {
+        await selecionarTema("claro");
+        return;
+    }
+
+    if (resetButton) {
+        await restaurarPadrao();
+        return;
+    }
+
+    if (swatch) {
+        await selecionarCor(swatch.dataset.cor);
+    }
+});
+
+// =====================================
+// AUTENTICAÇÃO FIREBASE
+// =====================================
+
+onAuthStateChanged(auth, async usuario => {
+
+    usuarioAtual = usuario;
+
+    if (usuario) {
+
+        await carregarTema(usuario);
+
+    } else {
+
+        aplicarTema(
+            TEMA_PADRAO.tema,
+            TEMA_PADRAO.cor
+        );
+    }
+});
+
+// =====================================
+// INICIALIZAÇÃO GLOBAL
+// =====================================
+
+aplicarTema(
+    TEMA_PADRAO.tema,
+    TEMA_PADRAO.cor
+);

@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMDA — Gerenciar Torrents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#111] text-white min-h-screen p-4 md:p-8">
+
+<div class="max-w-6xl mx-auto">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-2xl font-bold">Torrents</h1>
+            <p class="text-sm text-zinc-500">Gerenciamento do Firestore</p>
+        </div>
+
+        <button id="refreshBtn"
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20">
+            Atualizar
+        </button>
+    </header>
+
+    <!-- FORMULÁRIO -->
+    <section class="bg-[#1b1b1b] border border-white/10 rounded-2xl p-6 mb-8">
+
+        <div class="flex justify-between items-center mb-5">
+            <h2 id="formTitle" class="font-bold text-lg">Novo torrent</h2>
+            <span id="status" class="text-xs text-zinc-500">Conectando...</span>
+        </div>
+
+        <form id="torrentForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <input type="hidden" id="torrentId">
+
+            <!-- NOME -->
+            <div class="md:col-span-2">
+                <label class="block text-sm text-zinc-400 mb-2">Nome</label>
+                <input id="name" required
+                    placeholder="Nome do torrent"
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <!-- ARQUIVO -->
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Arquivo</label>
+                <input id="fileName" required
+                    placeholder="arquivo.torrent"
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <!-- CATEGORIA -->
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Categoria</label>
+                <input id="category"
+                    placeholder="Anime, Filme, Série..."
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <!-- GRUPO -->
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Grupo / Teams</label>
+                <input id="teams"
+                    placeholder="Grupo responsável"
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <!-- LINK -->
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Link externo</label>
+                <input id="externalLink"
+                    placeholder="https://..."
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <!-- TAGS -->
+            <div class="md:col-span-2">
+                <label class="block text-sm text-zinc-400 mb-2">Tags</label>
+                <input id="tags"
+                    placeholder="1080p, BluRay, Legendado..."
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]">
+            </div>
+
+            <!-- DESCRIÇÃO -->
+            <div class="md:col-span-2">
+                <label class="block text-sm text-zinc-400 mb-2">Descrição</label>
+                <textarea id="description" rows="3"
+                    placeholder="Descrição do torrent..."
+                    class="w-full bg-[#111] border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#5864be]"></textarea>
+            </div>
+
+            <!-- GOLD / RESTRITO -->
+            <div class="md:col-span-2 flex flex-wrap gap-6">
+
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="gold"
+                        class="w-4 h-4 accent-yellow-400">
+                    <span class="text-sm text-yellow-400 font-semibold">
+                        Gold Torrent
+                    </span>
+                    <img src="assets/images/free.gif" alt="Gold">
+                </label>
+
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="restricted"
+                        class="w-4 h-4 accent-red-500">
+                    <span class="text-sm text-zinc-400">
+                        Restrito
+                    </span>
+                </label>
+
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="md:col-span-2 flex flex-wrap gap-3 mt-2">
+
+                <button type="submit" id="saveBtn"
+                    class="px-6 py-3 rounded-xl bg-[#5864be] font-semibold hover:opacity-90">
+                    Salvar torrent
+                </button>
+
+                <button type="button" id="cancelBtn"
+                    class="hidden px-6 py-3 rounded-xl bg-white/10">
+                    Cancelar edição
+                </button>
+
+            </div>
+
+        </form>
+    </section>
+
+    <!-- LISTAGEM -->
+    <section class="bg-[#1b1b1b] border border-white/10 rounded-2xl overflow-hidden">
+
+        <div class="p-5 border-b border-white/10 flex justify-between">
+            <h2 class="font-bold">Registros cadastrados</h2>
+            <span id="total" class="text-sm text-zinc-400">0 torrents</span>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-[#252525] text-zinc-400">
+                    <tr>
+                        <th class="px-5 py-4">Nome</th>
+                        <th class="px-5 py-4">Arquivo</th>
+                        <th class="px-5 py-4">Categoria</th>
+                        <th class="px-5 py-4">Tipo</th>
+                        <th class="px-5 py-4">Criado em</th>
+                        <th class="px-5 py-4 text-right">Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="torrentList">
+                    <tr>
+                        <td colspan="6" class="text-center py-10 text-zinc-500">
+                            Carregando...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+    <p id="message" class="mt-5 text-sm text-zinc-400"></p>
+
+</div>
+
+<script type="module">
+
+import {
+    initializeApp,
+    getApps,
+    getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// =====================================
+// FIREBASE
+// =====================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCUdvLKNzNyqmhRuPGl3OW16QDK4G8j2-A",
+    authDomain: "engineomda.firebaseapp.com",
+    projectId: "engineomda",
+    storageBucket: "engineomda.firebasestorage.app",
+    messagingSenderId: "151196305319",
+    appId: "1:151196305319:web:f146670c5edc4cd0339882"
+};
+
+const app = getApps().length
+    ? getApp()
+    : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const torrentsRef = collection(db, "torrents");
+
+// =====================================
+// ELEMENTOS
+// =====================================
+
+const form = document.getElementById("torrentForm");
+
+const idInput = document.getElementById("torrentId");
+const nameInput = document.getElementById("name");
+const fileInput = document.getElementById("fileName");
+const categoryInput = document.getElementById("category");
+const teamsInput = document.getElementById("teams");
+const externalLinkInput = document.getElementById("externalLink");
+const tagsInput = document.getElementById("tags");
+const descriptionInput = document.getElementById("description");
+
+const goldInput = document.getElementById("gold");
+const restrictedInput = document.getElementById("restricted");
+
+const list = document.getElementById("torrentList");
+const total = document.getElementById("total");
+const status = document.getElementById("status");
+const message = document.getElementById("message");
+
+const saveBtn = document.getElementById("saveBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const refreshBtn = document.getElementById("refreshBtn");
+const formTitle = document.getElementById("formTitle");
+
+let usuario = null;
+let registros = [];
+
+// =====================================
+// AUXILIARES
+// =====================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function isGold(item) {
+    return item.gold === true ||
+           item.gold === "true" ||
+           item.gold === "on";
+}
+
+function formatarData(timestamp) {
+    if (!timestamp?.toDate) return "—";
+
+    return timestamp.toDate().toLocaleString("pt-BR");
+}
+
+function avisar(texto) {
+    message.textContent = texto;
+}
+
+// =====================================
+// AUTENTICAÇÃO
+// =====================================
+
+onAuthStateChanged(auth, async user => {
+
+    usuario = user;
+
+    if (!user) {
+        status.textContent = "Não autenticado";
+
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-10 text-red-400">
+                    Faça login para acessar os torrents.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    status.textContent = "Conectado";
+
+    await carregar();
+});
+
+// =====================================
+// READ
+// =====================================
+
+async function carregar() {
+
+    if (!usuario) return;
+
+    list.innerHTML = `
+        <tr>
+            <td colspan="6" class="text-center py-10 text-zinc-500">
+                Carregando registros...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const snapshot = await getDocs(torrentsRef);
+
+        registros = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        // Compatibilidade com criadoEm e createdAt
+        registros.sort((a, b) => {
+            const dataA = a.createdAt?.toMillis?.()
+                || a.criadoEm?.toMillis?.()
+                || 0;
+
+            const dataB = b.createdAt?.toMillis?.()
+                || b.criadoEm?.toMillis?.()
+                || 0;
+
+            return dataB - dataA;
+        });
+
+        renderizar();
+
+        avisar("");
+
+    } catch (error) {
+
+        console.error("Erro ao carregar:", error);
+
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-10 text-red-400">
+                    Erro ao consultar Firestore.
+                </td>
+            </tr>
+        `;
+
+        avisar(error.message);
+    }
+}
+
+// =====================================
+// RENDER
+// =====================================
+
+function renderizar() {
+
+    total.textContent = `${registros.length} torrents`;
+
+    if (!registros.length) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center py-10 text-zinc-500">
+                    Nenhum torrent cadastrado.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    list.innerHTML = registros.map(item => {
+
+        const nome = item.name || item.nome || "—";
+        const arquivo = item.fileName || item.arquivo || "—";
+        const categoria = item.category || item.tipo || "—";
+        const data = item.createdAt || item.criadoEm;
+
+        return `
+            <tr class="border-b border-white/5 hover:bg-white/5">
+
+                <td class="px-5 py-4 font-semibold">
+                    <div class="flex items-center gap-2">
+
+                        ${isGold(item) ? `
+                            <img
+                                src="assets/images/free.gif"
+                                alt=""
+                                title="Gold Torrent"
+                                class="inline-block shrink-0"
+                            >
+                        ` : ""}
+
+                        <span>${escapeHTML(nome)}</span>
+                    </div>
+                </td>
+
+                <td class="px-5 py-4 text-zinc-400">
+                    ${escapeHTML(arquivo)}
+                </td>
+
+                <td class="px-5 py-4 text-zinc-400">
+                    ${escapeHTML(categoria)}
+                </td>
+
+                <td class="px-5 py-4">
+                    ${isGold(item)
+                        ? '<span class="text-yellow-400 font-semibold">Gold</span>'
+                        : '<span class="text-zinc-500">Normal</span>'
+                    }
+                </td>
+
+                <td class="px-5 py-4 text-zinc-500 whitespace-nowrap">
+                    ${formatarData(data)}
+                </td>
+
+                <td class="px-5 py-4">
+                    <div class="flex justify-end gap-2">
+
+                        <button
+                            data-edit="${escapeHTML(item.id)}"
+                            class="px-3 py-2 rounded-lg bg-[#5864be]/20 text-[#93a0ff]">
+                            Editar
+                        </button>
+
+                        <button
+                            data-delete="${escapeHTML(item.id)}"
+                            class="px-3 py-2 rounded-lg bg-red-500/10 text-red-400">
+                            Excluir
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+        `;
+    }).join("");
+}
+
+// =====================================
+// CREATE / UPDATE
+// =====================================
+
+form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!usuario) {
+        avisar("Faça login primeiro.");
+        return;
+    }
+
+    const id = idInput.value;
+
+    const nome = nameInput.value.trim();
+    const arquivo = fileInput.value.trim();
+
+    if (!nome || !arquivo) {
+        avisar("Preencha o nome e o arquivo.");
+        return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Salvando...";
+
+    try {
+
+        const dados = {
+            name: nome,
+            fileName: arquivo,
+
+            category: categoryInput.value.trim(),
+            teams: teamsInput.value.trim(),
+            externalLink: externalLinkInput.value.trim(),
+            tags: tagsInput.value.trim(),
+            description: descriptionInput.value.trim(),
+
+            gold: goldInput.checked,
+            restricted: restrictedInput.checked,
+
+            uploader: usuario.displayName || usuario.email || "Admin"
+        };
+
+        if (id) {
+
+            await updateDoc(doc(db, "torrents", id), dados);
+
+            avisar("Torrent atualizado com sucesso!");
+
+        } else {
+
+            await addDoc(torrentsRef, {
+                ...dados,
+
+                downloads: 0,
+                seeders: 0,
+                leechers: 0,
+                completed: 0,
+
+                createdAt: serverTimestamp()
+            });
+
+            avisar("Torrent cadastrado com sucesso!");
+        }
+
+        limparFormulario();
+        await carregar();
+
+    } catch (error) {
+
+        console.error("Erro ao salvar:", error);
+        avisar("Erro: " + error.message);
+
+    } finally {
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = idInput.value
+            ? "Atualizar torrent"
+            : "Salvar torrent";
+    }
+
+});
+
+// =====================================
+// EDITAR / EXCLUIR
+// =====================================
+
+list.addEventListener("click", async event => {
+
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+
+    if (editButton) {
+
+        const item = registros.find(
+            torrent => torrent.id === editButton.dataset.edit
+        );
+
+        if (!item) return;
+
+        idInput.value = item.id;
+
+        nameInput.value = item.name || item.nome || "";
+        fileInput.value = item.fileName || item.arquivo || "";
+        categoryInput.value = item.category || item.tipo || "";
+        teamsInput.value = item.teams || item.grupo || "";
+        externalLinkInput.value = item.externalLink || "";
+        tagsInput.value = item.tags || "";
+        descriptionInput.value = item.description || "";
+
+        goldInput.checked = isGold(item);
+        restrictedInput.checked = item.restricted === true;
+
+        formTitle.textContent = "Editar torrent";
+        saveBtn.textContent = "Atualizar torrent";
+
+        cancelBtn.classList.remove("hidden");
+
+        form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        return;
+    }
+
+    if (deleteButton) {
+
+        const id = deleteButton.dataset.delete;
+
+        const confirmar = confirm(
+            "Deseja realmente excluir este torrent?"
+        );
+
+        if (!confirmar) return;
+
+        try {
+
+            await deleteDoc(doc(db, "torrents", id));
+
+            if (idInput.value === id) {
+                limparFormulario();
+            }
+
+            await carregar();
+
+            avisar("Torrent excluído com sucesso!");
+
+        } catch (error) {
+
+            console.error("Erro ao excluir:", error);
+            avisar("Erro ao excluir: " + error.message);
+        }
+    }
+
+});
+
+// =====================================
+// CANCELAR EDIÇÃO
+// =====================================
+
+cancelBtn.addEventListener("click", limparFormulario);
+
+function limparFormulario() {
+
+    form.reset();
+
+    idInput.value = "";
+
+    formTitle.textContent = "Novo torrent";
+    saveBtn.textContent = "Salvar torrent";
+
+    cancelBtn.classList.add("hidden");
+}
+
+// =====================================
+// ATUALIZAR
+// =====================================
+
+refreshBtn.addEventListener("click", carregar);
+
+</script>
+
+</body>
+</html>

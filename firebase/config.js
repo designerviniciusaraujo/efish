@@ -9,12 +9,13 @@ import { getFirestore }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDnJtEbBg94FWEkZ0j-nyqWN-VXhnD4IyU",
-  authDomain: "machine-2c41d.firebaseapp.com",
-  projectId: "machine-2c41d",
-  storageBucket: "machine-2c41d.firebasestorage.app",
-  messagingSenderId: "402989657148",
-  appId: "1:402989657148:web:7b9080399c1c2a698d2739"
+  
+  apiKey: "AIzaSyCUdvLKNzNyqmhRuPGl3OW16QDK4G8j2-A",
+  authDomain: "engineomda.firebaseapp.com",
+  projectId: "engineomda",
+  storageBucket: "engineomda.firebasestorage.app",
+  messagingSenderId: "151196305319",
+  appId: "1:151196305319:web:f146670c5edc4cd0339882"
 
 }
 

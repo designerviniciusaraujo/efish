@@ -67,12 +67,12 @@ async function redirectAfterLogin(user) {
 
     if (role === "ops") {
 
-        window.location.href = "../hub/";
+        window.location.href = "/";
         return;
     }
 
 
-    window.location.href = "../load.html";
+    window.location.href = "/";
 }
 
 

@@ -1,0 +1,1976 @@
+  
+<!DOCTYPE html> 
+<html lang="pt-BR" class="dark" data-tone="gray">
+
+ 
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal OMDA Fansub - Tracker</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <link rel="stylesheet" href="css/app.css?v=846">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <link rel="stylesheet" href="assets/css/loader.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  >
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body data-theme="dark" data-tone="gray" data-pagina="hub">
+
+
+  <!-- =========================================================
+       LOADER
+  ========================================================== -->
+
+  <div
+    id="app-loader"
+    class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0f0f0f]"
+  >
+
+    <div class="text-center">
+
+      <div class="relative mx-auto h-28 w-28">
+
+        <div
+          class="absolute inset-0 animate-pulse rounded-full bg-[#5864be] opacity-30 blur-3xl"
+        ></div>
+
+      </div>
+
+      <h1 class="mt-8 text-3xl font-bold tracking-wide text-white">
+        OMDA
+      </h1>
+
+      <p class="mt-2 text-zinc-500">
+        Private Tracker
+      </p>
+
+      <div class="mx-auto mt-10 h-1 w-72 overflow-hidden rounded-full bg-white/10">
+
+        <div
+          id="loader-bar"
+          class="h-full rounded-full bg-[#5864be]"
+          style="width:0%"
+        ></div>
+
+      </div>
+
+      <p
+        id="loader-text"
+        class="mt-5 text-sm text-zinc-400"
+      >
+        Inicializando...
+      </p>
+
+      <p class="mt-8 text-xs text-zinc-600">
+        Version 4.0
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       APLICAÇÃO
+  ========================================================== -->
+<style>
+  .area {
+     
+      /* flex-direction: column; */
+    }
+    aside#sidebar {
+    top: 0;
+    height: auto;
+}
+  </style>
+  <div class="area xl:flex">
+
+    <!-- <div id="box-sidebar"  ></div> -->
+    <div id="wsidebar"  ></div>
+
+ 
+    <main
+      id="main-content"
+      class="flex h-screen flex-1 flex-col overflow-hidden"
+    >
+
+     <div id="wheader"></div>
+
+      <div
+        id="content"
+        class="flex-1 overflow-auto"
+      ></div>
+
+    </main>
+
+
+    <!-- =======================================================
+         USUÁRIO
+    ======================================================== -->
+
+    <aside
+      id="user-sidebar"
+      class="hidden w-80 border-l"
+    >
+
+      <div class="user-card">
+
+        <div class="overflow-hidden rounded-3xl">
+
+          <div class="relative h-36">
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/60 to-transparent"
+            ></div>
+
+            <div
+              class="absolute -bottom-10 left-1/2 -translate-x-1/2"
+            >
+
+              <img
+                src="./assets/capa/avatar.png"
+                class="h-20 w-20 rounded-full border-4 border-[#171717] object-cover"
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="px-6 pb-6 pt-14">
+
+            <div class="user-card">
+
+              <a
+                href="#"
+                class="group relative block overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(180deg,#1a1c28_0%,#12141d_100%)] shadow-[0_0_30px_rgba(88,100,190,.15)]"
+              >
+
+                <div
+                  class="absolute inset-0 bg-[radial-gradient(circle_at_top,#5864be30,transparent_65%)]"
+                ></div>
+
+                <div class="relative p-5">
+
+                  <div class="flex flex-col items-center">
+
+                    <div
+                      class="relative h-20 w-20 rounded-3xl bg-[#5864be]/20 p-1 shadow-lg shadow-[#5864be]/30"
+                    >
+
+                      <img
+                        src="./assets/capa/avatar.png"
+                        class="hidden h-full w-full rounded-2xl object-cover"
+                      >
+
+                    </div>
+
+                    <h3
+                      class="mt-4 text-lg font-bold tracking-wide text-white"
+                      data-user-name
+                    ></h3>
+
+                    <span
+                      data-user-role
+                      class="mt-2 rounded-full border border-[#5864be]/30 bg-[#5864be]/15 px-3 py-1 text-[11px] uppercase tracking-widest text-[#b7c2ff]"
+                    ></span>
+
+                    <span
+                      data-user-email
+                      class="mt-2 text-xs text-zinc-500"
+                    ></span>
+
+                  </div>
+
+
+                  <div
+                    class="my-5 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                  ></div>
+
+
+                  <div class="grid grid-cols-2 gap-3">
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-green-400">
+
+                        <i data-lucide="shield-check" class="h-4 w-4"></i>
+
+                        <span class="font-bold">2.22</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Ratio
+                      </div>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-yellow-400">
+
+                        <i data-lucide="coins" class="h-4 w-4"></i>
+
+                        <span class="font-bold">19.57</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Otabills
+                      </div>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-cyan-400">
+
+                        <i data-lucide="upload" class="h-4 w-4"></i>
+
+                        <span class="font-bold">4.3 TB</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Upload
+                      </div>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-red-400">
+
+                        <i data-lucide="download" class="h-4 w-4"></i>
+
+                        <span class="font-bold">1.9 TB</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Download
+                      </div>
+
+                    </div>
+
+                  </div>
+
+
+                  <button
+                    data-logout
+                    class="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border border-red-500/20 bg-red-500/10 py-3 text-sm text-red-300 transition hover:bg-red-500/20 hover:text-white"
+                  >
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Sair da Sessão</span>
+
+                  </button>
+
+                </div>
+
+              </a>
+
+            </div>
+
+
+            <div class="mt-8 rounded-2xl border border-white/5 bg-white/[0.03] p-4">
+
+              <div class="text-xs uppercase tracking-wider text-zinc-500">
+                Continue lendo
+              </div>
+
+              <div class="mt-2 font-semibold text-white">
+                One Piece
+              </div>
+
+              <div class="text-sm text-zinc-400">
+                Capítulo 1158 • 82% concluído
+              </div>
+
+            </div>
+
+
+            <div class="mt-6 grid grid-cols-3 gap-3">
+
+              <div class="rounded-2xl bg-white/[0.03] p-3 text-center">
+
+                <div class="text-xl font-bold text-white">
+                  247
+                </div>
+
+                <div class="mt-1 text-[11px] text-zinc-500">
+                  Mangás
+                </div>
+
+              </div>
+
+
+              <div class="rounded-2xl bg-white/[0.03] p-3 text-center">
+
+                <div class="text-xl font-bold text-white">
+                  19
+                </div>
+
+                <div class="mt-1 text-[11px] text-zinc-500">
+                  Sequência
+                </div>
+
+              </div>
+
+
+              <div class="rounded-2xl bg-white/[0.03] p-3 text-center">
+
+                <div class="text-xl font-bold text-white">
+                  S
+                </div>
+
+                <div class="mt-1 text-[11px] text-zinc-500">
+                  Rank
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <button
+              class="mt-6 w-full rounded-2xl bg-indigo-600 py-3 font-medium text-white transition hover:bg-indigo-500"
+            >
+              Continuar Jornada
+            </button>
+
+
+            <button
+              data-logout
+              class="mt-3 flex w-full items-center justify-center rounded-2xl border border-white/10 py-3 text-zinc-400 transition hover:bg-white/5 hover:text-white"
+            >
+
+              <i data-lucide="log-out"></i>
+
+              Sair da conta
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <div id="footer"></div>
+
+
+  
+
+  
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+
+  <script type="module" src="./assets/js/tema.js"></script>
+  <script src="./assets/js/loader.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script
+    type="module"
+    src="./js/app.js?v=4.1"
+  ></script>
+
+  <script
+    type="module"
+    src="./js/permissions.js"
+  ></script>
+
+  <script
+    type="module"
+    src="./js/guard.js"
+  ></script>
+
+
+  <script type="module">
+
+    import "/services/notification.service.js";
+
+    import {
+      initSession
+    } from "/services/sessionService.js";
+
+    initSession();
+
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+(async function forceUpdate() {
+    const VERSION = "6.4";
+    const KEY = "omda_version";
+
+    if (localStorage.getItem(KEY) === VERSION) return;
+
+    localStorage.setItem(KEY, VERSION);
+
+    if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(key => caches.delete(key)));
+    }
+
+    window.location.reload();
+})();
+</script>
+<script>
+
+import { db } from "./firebase/config.js";
+
+import {
+    collection,
+    addDoc,
+    doc,
+    getDoc,
+    updateDoc,
+    deleteDoc,
+    onSnapshot,
+    query,
+    orderBy,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// =====================================================
+// CONFIGURAÇÃO
+// =====================================================
+
+const BANNERS_COLLECTION = "banners";
+
+let banners = [];
+let unsubscribeBanners = null;
+let currentImageName = "";
+let previewObjectUrl = null;
+let initialized = false;
+
+// =====================================================
+// ELEMENTOS
+// =====================================================
+
+function getElements() {
+    return {
+        form: document.getElementById("bannerFormSection"),
+        formTitle: document.getElementById("bannerFormTitle"),
+        bannerId: document.getElementById("bannerId"),
+        title: document.getElementById("bannerTitle"),
+        description: document.getElementById("bannerDescription"),
+        link: document.getElementById("bannerLink"),
+        status: document.getElementById("bannerStatus"),
+        image: document.getElementById("bannerImage"),
+        preview: document.getElementById("bannerPreview"),
+        placeholder: document.getElementById("bannerUploadPlaceholder"),
+        list: document.getElementById("bannerList"),
+        search: document.getElementById("searchBanners"),
+        total: document.getElementById("totalBanners"),
+        active: document.getElementById("activeBanners"),
+        drafts: document.getElementById("draftBanners"),
+        save: document.getElementById("saveBanner"),
+        newButton: document.getElementById("newBannerBtn"),
+        closeButton: document.getElementById("closeBannerForm"),
+        cancelButton: document.getElementById("cancelBanner")
+    };
+}
+
+// =====================================================
+// SEGURANÇA HTML
+// =====================================================
+
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// =====================================================
+// NOTIFICAÇÕES
+// =====================================================
+
+function notify(message, type = "success") {
+    const old = document.getElementById("bannerNotification");
+    if (old) old.remove();
+
+    const notification = document.createElement("div");
+
+    const color = type === "error"
+        ? "bg-red-500"
+        : "bg-green-600";
+
+    notification.id = "bannerNotification";
+    notification.className = `
+        fixed top-5 right-5 z-[9999]
+        ${color} text-white
+        px-5 py-3 rounded-xl shadow-xl
+        text-sm font-medium
+    `;
+
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => notification.remove(), 3500);
+}
+
+// =====================================================
+// ABRIR / FECHAR FORMULÁRIO
+// =====================================================
+
+function openBannerForm() {
+    const el = getElements();
+
+    resetBannerForm();
+
+    el.formTitle.textContent = "Novo banner";
+    el.form.classList.remove("hidden");
+
+    el.form.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeBannerForm() {
+    const el = getElements();
+
+    el.form.classList.add("hidden");
+
+    resetBannerForm();
+}
+
+function resetBannerForm() {
+    const el = getElements();
+
+    el.bannerId.value = "";
+    el.title.value = "";
+    el.description.value = "";
+    el.link.value = "";
+    el.status.value = "draft";
+    el.image.value = "";
+
+    currentImageName = "";
+
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+    }
+
+    el.preview.src = "";
+    el.preview.classList.add("hidden");
+    el.placeholder.classList.remove("hidden");
+
+    el.formTitle.textContent = "Novo banner";
+}
+
+// =====================================================
+// PRÉ-VISUALIZAÇÃO SIMULADA
+// =====================================================
+
+function previewBannerImage(file) {
+    const el = getElements();
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        notify("Selecione um arquivo de imagem válido.", "error");
+        el.image.value = "";
+        return;
+    }
+
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+    }
+
+    previewObjectUrl = URL.createObjectURL(file);
+
+    el.preview.src = previewObjectUrl;
+    el.preview.classList.remove("hidden");
+    el.placeholder.classList.add("hidden");
+
+    currentImageName = file.name;
+}
+
+// =====================================================
+// SALVAR / EDITAR
+// =====================================================
+
+async function saveBanner() {
+    const el = getElements();
+
+    const id = el.bannerId.value.trim();
+    const title = el.title.value.trim();
+    const description = el.description.value.trim();
+    const link = el.link.value.trim();
+    const status = el.status.value;
+
+    if (!title) {
+        notify("Informe o título do banner.", "error");
+        el.title.focus();
+        return;
+    }
+
+    if (!description) {
+        notify("Informe a descrição do banner.", "error");
+        el.description.focus();
+        return;
+    }
+
+    if (link) {
+        try {
+            const parsedLink = new URL(link);
+
+            if (!["http:", "https:"].includes(parsedLink.protocol)) {
+                throw new Error("Link inválido");
+            }
+        } catch {
+            notify("Informe um link válido começando com https://", "error");
+            el.link.focus();
+            return;
+        }
+    }
+
+    const file = el.image.files[0];
+
+    if (file) {
+        currentImageName = file.name;
+    }
+
+    const data = {
+        title,
+        description,
+        link,
+        status,
+
+        // Reservado para integração futura com Storage
+        imageUrl: "",
+        imageName: currentImageName || "",
+
+        updatedAt: serverTimestamp()
+    };
+
+    el.save.disabled = true;
+    el.save.textContent = "Salvando...";
+
+    try {
+        if (id) {
+            const bannerRef = doc(db, BANNERS_COLLECTION, id);
+
+            await updateDoc(bannerRef, data);
+
+            notify("Banner atualizado com sucesso!");
+        } else {
+            await addDoc(
+                collection(db, BANNERS_COLLECTION),
+                {
+                    ...data,
+                    createdAt: serverTimestamp()
+                }
+            );
+
+            notify("Banner cadastrado com sucesso!");
+        }
+
+        closeBannerForm();
+
+    } catch (error) {
+        console.error("Erro ao salvar banner:", error);
+        notify("Não foi possível salvar o banner.", "error");
+
+    } finally {
+        el.save.disabled = false;
+        el.save.innerHTML = `
+            <i data-lucide="save" class="w-4 h-4"></i>
+            Salvar banner
+        `;
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
+}
+
+// =====================================================
+// EDITAR
+// =====================================================
+
+async function editBanner(id) {
+    const el = getElements();
+
+    try {
+        const snapshot = await getDoc(
+            doc(db, BANNERS_COLLECTION, id)
+        );
+
+        if (!snapshot.exists()) {
+            notify("Banner não encontrado.", "error");
+            return;
+        }
+
+        const data = snapshot.data();
+
+        resetBannerForm();
+
+        el.bannerId.value = id;
+        el.title.value = data.title || "";
+        el.description.value = data.description || "";
+        el.link.value = data.link || "";
+        el.status.value = data.status || "draft";
+
+        currentImageName = data.imageName || "";
+
+        if (data.imageUrl) {
+            el.preview.src = data.imageUrl;
+            el.preview.classList.remove("hidden");
+            el.placeholder.classList.add("hidden");
+        }
+
+        el.formTitle.textContent = "Editar banner";
+        el.form.classList.remove("hidden");
+
+        el.form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+        console.error("Erro ao abrir banner:", error);
+        notify("Não foi possível abrir o banner.", "error");
+    }
+}
+
+// =====================================================
+// EXCLUIR
+// =====================================================
+
+async function removeBanner(id) {
+    const confirmed = confirm(
+        "Tem certeza que deseja excluir este banner?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        await deleteDoc(
+            doc(db, BANNERS_COLLECTION, id)
+        );
+
+        notify("Banner excluído com sucesso!");
+
+    } catch (error) {
+        console.error("Erro ao excluir banner:", error);
+        notify("Não foi possível excluir o banner.", "error");
+    }
+}
+
+// =====================================================
+// ALTERAR PUBLICAÇÃO
+// =====================================================
+
+async function toggleBannerStatus(id) {
+    const banner = banners.find(item => item.id === id);
+
+    if (!banner) return;
+
+    const newStatus = banner.status === "published"
+        ? "draft"
+        : "published";
+
+    try {
+        await updateDoc(
+            doc(db, BANNERS_COLLECTION, id),
+            {
+                status: newStatus,
+                updatedAt: serverTimestamp()
+            }
+        );
+
+        notify(
+            newStatus === "published"
+                ? "Banner publicado!"
+                : "Banner movido para rascunhos."
+        );
+
+    } catch (error) {
+        console.error("Erro ao alterar publicação:", error);
+        notify("Não foi possível alterar o status.", "error");
+    }
+}
+
+// =====================================================
+// DATA
+// =====================================================
+
+function formatDate(timestamp) {
+    if (!timestamp?.toDate) return "Agora";
+
+    return timestamp.toDate().toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+// =====================================================
+// RENDERIZAR BANNERS
+// =====================================================
+
+function renderBanners() {
+    const el = getElements();
+
+    const search = (el.search.value || "").toLowerCase();
+
+    const filtered = banners.filter(banner => {
+        return (
+            (banner.title || "").toLowerCase().includes(search) ||
+            (banner.description || "").toLowerCase().includes(search)
+        );
+    });
+
+    el.total.textContent = banners.length;
+
+    el.active.textContent = banners.filter(
+        item => item.status === "published"
+    ).length;
+
+    el.drafts.textContent = banners.filter(
+        item => item.status !== "published"
+    ).length;
+
+    if (!filtered.length) {
+        el.list.innerHTML = `
+            <div class="p-10 text-center">
+                <i data-lucide="images" class="w-8 h-8 text-zinc-600 mx-auto mb-3"></i>
+
+                <p class="text-sm text-zinc-400">
+                    ${banners.length
+                        ? "Nenhum banner encontrado."
+                        : "Nenhum banner cadastrado."}
+                </p>
+            </div>
+        `;
+
+        if (window.lucide) lucide.createIcons();
+        return;
+    }
+
+    el.list.innerHTML = filtered.map(banner => {
+        const published = banner.status === "published";
+
+        return `
+            <div class="flex flex-col sm:flex-row gap-4 p-5 hover:bg-white/[0.02] transition">
+
+                <div class="w-full sm:w-40 h-24 rounded-lg bg-black/40 border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+
+                    ${
+                        banner.imageUrl
+                            ? `<img src="${escapeHTML(banner.imageUrl)}" alt="" class="w-full h-full object-cover">`
+                            : `
+                                <div class="text-center">
+                                    <i data-lucide="image" class="w-6 h-6 text-zinc-600 mx-auto"></i>
+                                    <span class="text-[10px] text-zinc-600">Imagem pendente</span>
+                                </div>
+                            `
+                    }
+
+                </div>
+
+                <div class="flex-1 min-w-0">
+
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+
+                        <h3 class="text-white font-medium">
+                            ${escapeHTML(banner.title)}
+                        </h3>
+
+                        <span class="text-xs px-2 py-1 rounded-full ${
+                            published
+                                ? "bg-green-500/10 text-green-400"
+                                : "bg-yellow-500/10 text-yellow-400"
+                        }">
+                            ${published ? "Publicado" : "Rascunho"}
+                        </span>
+
+                    </div>
+
+                    <p class="text-sm text-zinc-400 line-clamp-2">
+                        ${escapeHTML(banner.description)}
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 mt-3 text-xs text-zinc-500">
+
+                        <span>
+                            ${escapeHTML(formatDate(banner.createdAt))}
+                        </span>
+
+                        ${
+                            banner.imageName
+                                ? `<span>Imagem: ${escapeHTML(banner.imageName)}</span>`
+                                : ""
+                        }
+
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-2 sm:self-center">
+
+                    <button
+                        type="button"
+                        data-action="edit"
+                        data-id="${escapeHTML(banner.id)}"
+                        title="Editar"
+                        class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition"
+                    >
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-action="toggle"
+                        data-id="${escapeHTML(banner.id)}"
+                        title="${published ? "Despublicar" : "Publicar"}"
+                        class="p-2 rounded-lg text-zinc-400 hover:text-green-400 hover:bg-white/10 transition"
+                    >
+                        <i data-lucide="${published ? "eye-off" : "eye"}" class="w-4 h-4"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-action="delete"
+                        data-id="${escapeHTML(banner.id)}"
+                        title="Excluir"
+                        class="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-white/10 transition"
+                    >
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+// =====================================================
+// FIRESTORE - TEMPO REAL
+// =====================================================
+
+function listenBanners() {
+    if (unsubscribeBanners) {
+        unsubscribeBanners();
+    }
+
+    const q = query(
+        collection(db, BANNERS_COLLECTION),
+        orderBy("createdAt", "desc")
+    );
+
+    unsubscribeBanners = onSnapshot(
+        q,
+        snapshot => {
+            banners = snapshot.docs.map(item => ({
+                id: item.id,
+                ...item.data()
+            }));
+
+            renderBanners();
+        },
+        error => {
+            console.error("Erro ao consultar banners:", error);
+
+            notify("Erro ao carregar banners do Firestore.", "error");
+        }
+    );
+}
+
+// =====================================================
+// EVENTOS
+// =====================================================
+
+function initBannerEvents() {
+    const el = getElements();
+
+    el.newButton.addEventListener("click", openBannerForm);
+    el.closeButton.addEventListener("click", closeBannerForm);
+    el.cancelButton.addEventListener("click", closeBannerForm);
+    el.save.addEventListener("click", saveBanner);
+
+    el.image.addEventListener("change", () => {
+        previewBannerImage(el.image.files[0]);
+    });
+
+    el.search.addEventListener("input", renderBanners);
+
+    el.list.addEventListener("click", event => {
+        const button = event.target.closest("[data-action]");
+
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (action === "edit") {
+            editBanner(id);
+        }
+
+        if (action === "delete") {
+            removeBanner(id);
+        }
+
+        if (action === "toggle") {
+            toggleBannerStatus(id);
+        }
+    });
+}
+
+// =====================================================
+// INICIALIZAÇÃO INDEPENDENTE DO APP.JS
+// =====================================================
+
+function initBanners() {
+    const el = getElements();
+
+    if (!el.list || initialized) return;
+
+    const required = [
+        el.form,
+        el.title,
+        el.description,
+        el.status,
+        el.image,
+        el.preview,
+        el.placeholder,
+        el.search,
+        el.total,
+        el.active,
+        el.drafts,
+        el.save,
+        el.newButton,
+        el.closeButton,
+        el.cancelButton
+    ];
+
+    if (required.some(item => !item)) {
+        console.error("Elementos do gerenciador de banners incompletos.");
+        return;
+    }
+
+    initialized = true;
+
+    initBannerEvents();
+    listenBanners();
+
+    console.log("Gerenciador de banners iniciado.");
+}
+
+// Observa o carregamento dinâmico das páginas,
+// sem depender do app.js.
+
+function observeBannerPage() {
+    initBanners();
+
+    const observer = new MutationObserver(() => {
+        const list = document.getElementById("bannerList");
+
+        if (list && !initialized) {
+            initBanners();
+        }
+
+        if (!list && initialized) {
+            if (unsubscribeBanners) {
+                unsubscribeBanners();
+                unsubscribeBanners = null;
+            }
+
+            initialized = false;
+        }
+    });
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", observeBannerPage);
+} else {
+    observeBannerPage();
+}
+
+  </script>
+  
+
+
+<script type="module">
+
+import {
+    collection,
+    getDocs,
+    doc,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import { db } from "./firebase/config.js";
+
+// =====================================
+// USERS CRUD — INDEPENDENTE
+// =====================================
+
+(() => {
+
+    let usuariosCache = [];
+    let carregandoUsuarios = false;
+    let ultimaLista = null;
+
+    const COLLECTION = "users";
+
+    // =====================================
+    // SEGURANÇA
+    // =====================================
+
+    function escapar(valor = "") {
+        return String(valor).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    // =====================================
+    // CARREGAR USUÁRIOS
+    // =====================================
+
+    async function carregarUsuarios() {
+
+        const usersList = document.getElementById("usersList");
+
+        if (!usersList || carregandoUsuarios) return;
+
+        carregandoUsuarios = true;
+
+        usersList.innerHTML = `
+            <tr>
+                <td colspan="6" class="p-6 text-center text-zinc-400">
+                    Carregando usuários...
+                </td>
+            </tr>
+        `;
+
+        try {
+
+            const snapshot = await getDocs(collection(db, COLLECTION));
+
+            usuariosCache = snapshot.docs.map(item => ({
+                ...item.data(),
+                documentId: item.id
+            }));
+
+            usuariosCache.sort((a, b) => {
+                const dataA = a.createdAt?.toMillis?.() || 0;
+                const dataB = b.createdAt?.toMillis?.() || 0;
+                return dataB - dataA;
+            });
+
+            renderizarUsuarios();
+
+        } catch (error) {
+
+            console.error("Erro ao carregar usuários:", error);
+
+            usersList.innerHTML = `
+                <tr>
+                    <td colspan="6" class="p-6 text-center text-red-400">
+                        Erro ao carregar usuários.
+                    </td>
+                </tr>
+            `;
+
+        } finally {
+            carregandoUsuarios = false;
+        }
+    }
+
+    // =====================================
+    // RENDERIZAR
+    // =====================================
+
+    function renderizarUsuarios() {
+
+        const usersList = document.getElementById("usersList");
+
+        if (!usersList) return;
+
+        if (!usuariosCache.length) {
+
+            usersList.innerHTML = `
+                <tr>
+                    <td colspan="6" class="p-6 text-center text-zinc-400">
+                        Nenhum usuário encontrado.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        usersList.innerHTML = usuariosCache.map(user => {
+
+            const nome = user.name || user.email || "Usuário";
+            const inicial = escapar(nome.charAt(0).toUpperCase());
+            const ativo = user.active === true;
+
+            return `
+                <tr class="hover:bg-white/5 transition">
+
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+
+                            ${
+                                user.photoURL
+                                ? `
+                                    <img
+                                        src="${escapar(user.photoURL)}"
+                                        class="w-10 h-10 rounded-xl object-cover"
+                                        alt=""
+                                    >
+                                `
+                                : `
+                                    <div class="w-10 h-10 rounded-xl bg-[#5864be] text-white flex items-center justify-center font-semibold">
+                                        ${inicial}
+                                    </div>
+                                `
+                            }
+
+                            <span class="font-medium">
+                                ${escapar(nome)}
+                            </span>
+
+                        </div>
+                    </td>
+
+                    <td class="px-6 py-4 text-zinc-400">
+                        ${escapar(user.email || "—")}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        ${escapar(user.role || "user")}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        ${escapar(String(user.downloads ?? 0))}
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        <span class="px-3 py-1 rounded-full text-xs ${
+                            ativo
+                                ? "bg-green-500/20 text-green-400"
+                                : "bg-red-500/20 text-red-400"
+                        }">
+
+                            ${ativo ? "Ativo" : "Inativo"}
+
+                        </span>
+
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        <div class="flex justify-end gap-2">
+
+                            <button
+                                type="button"
+                                data-edit-user="${escapar(user.documentId)}"
+                                class="px-3 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600">
+
+                                Editar
+
+                            </button>
+
+                            <button
+                                type="button"
+                                data-toggle-user="${escapar(user.documentId)}"
+                                class="px-3 py-2 rounded-lg ${
+                                    ativo
+                                        ? "bg-red-500/20 text-red-400 hover:bg-red-500/30"
+                                        : "bg-green-500/20 text-green-400 hover:bg-green-500/30"
+                                }">
+
+                                ${ativo ? "Banir" : "Ativar"}
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+    }
+
+    // =====================================
+    // EVENTOS
+    // =====================================
+
+    function configurarEventosUsuarios() {
+
+        const usersList = document.getElementById("usersList");
+
+        if (!usersList || usersList.dataset.eventsReady === "true") return;
+
+        usersList.dataset.eventsReady = "true";
+
+        usersList.addEventListener("click", event => {
+
+            const editar = event.target.closest("[data-edit-user]");
+            const toggle = event.target.closest("[data-toggle-user]");
+
+            if (editar) {
+                abrirEdicaoUsuario(editar.dataset.editUser);
+            }
+
+            if (toggle) {
+                alternarStatusUsuario(toggle.dataset.toggleUser);
+            }
+
+        });
+
+        configurarModal();
+
+    }
+
+    // =====================================
+    // ABRIR POPUP
+    // =====================================
+
+    function abrirEdicaoUsuario(documentId) {
+
+        const user = usuariosCache.find(
+            item => item.documentId === documentId
+        );
+
+        if (!user) return;
+
+        const modal = document.getElementById("userEditModal");
+
+        if (!modal) {
+            console.error("Modal userEditModal não encontrado.");
+            return;
+        }
+
+        const campoUid = document.getElementById("editUserUid");
+        const campoNome = document.getElementById("editUserName");
+        const campoEmail = document.getElementById("editUserEmail");
+        const campoRole = document.getElementById("editUserRole");
+        const campoActive = document.getElementById("editUserActive");
+
+        if (!campoUid || !campoNome || !campoEmail || !campoRole || !campoActive) {
+            console.error("Campos do modal não encontrados.");
+            return;
+        }
+
+        campoUid.value = documentId;
+        campoNome.value = user.name || "";
+        campoEmail.value = user.email || "";
+        campoRole.value = user.role || "user";
+        campoActive.checked = user.active === true;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+    }
+
+    // =====================================
+    // CONFIGURAR MODAL
+    // =====================================
+
+    function configurarModal() {
+
+        const modal = document.getElementById("userEditModal");
+        const form = document.getElementById("userEditForm");
+
+        if (!modal || !form) return;
+
+        if (modal.dataset.eventsReady === "true") return;
+
+        modal.dataset.eventsReady = "true";
+
+        document.getElementById("closeUserModal")
+            ?.addEventListener("click", fecharModal);
+
+        document.getElementById("cancelUserEdit")
+            ?.addEventListener("click", fecharModal);
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) fecharModal();
+        });
+
+        form.addEventListener("submit", salvarUsuario);
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") fecharModal();
+        });
+
+    }
+
+    // =====================================
+    // FECHAR MODAL
+    // =====================================
+
+    function fecharModal() {
+
+        const modal = document.getElementById("userEditModal");
+
+        if (!modal) return;
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+
+    }
+
+    // =====================================
+    // SALVAR EDIÇÃO
+    // =====================================
+
+    async function salvarUsuario(event) {
+
+        event.preventDefault();
+
+        const button = document.getElementById("saveUserEdit");
+        const documentId = document.getElementById("editUserUid").value;
+
+        if (!documentId || !button) return;
+
+        const nome = document.getElementById("editUserName").value.trim();
+        const email = document.getElementById("editUserEmail").value.trim();
+        const role = document.getElementById("editUserRole").value;
+        const active = document.getElementById("editUserActive").checked;
+
+        if (!nome || !email) {
+            alert("Preencha o nome e o email.");
+            return;
+        }
+
+        const textoOriginal = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Salvando...";
+
+        try {
+
+            await updateDoc(doc(db, COLLECTION, documentId), {
+                name: nome,
+                email: email,
+                role: role,
+                active: active
+            });
+
+            fecharModal();
+
+            await carregarUsuarios();
+
+        } catch (error) {
+
+            console.error("Erro ao atualizar usuário:", error);
+            alert("Não foi possível atualizar o usuário.");
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = textoOriginal;
+
+        }
+
+    }
+
+    // =====================================
+    // BANIR / REATIVAR
+    // =====================================
+
+    async function alternarStatusUsuario(documentId) {
+
+        const user = usuariosCache.find(
+            item => item.documentId === documentId
+        );
+
+        if (!user) return;
+
+        const novoStatus = user.active !== true;
+
+        const confirmacao = confirm(
+            novoStatus
+                ? `Deseja reativar ${user.name || "este usuário"}?`
+                : `Deseja banir ${user.name || "este usuário"}?`
+        );
+
+        if (!confirmacao) return;
+
+        try {
+
+            await updateDoc(doc(db, COLLECTION, documentId), {
+                active: novoStatus
+            });
+
+            await carregarUsuarios();
+
+        } catch (error) {
+
+            console.error("Erro ao alterar status:", error);
+            alert("Não foi possível alterar o status do usuário.");
+
+        }
+
+    }
+
+    // =====================================
+    // INICIALIZAÇÃO DINÂMICA
+    // =====================================
+
+    const observerUsuarios = new MutationObserver(() => {
+
+        const listaAtual = document.getElementById("usersList");
+
+        if (listaAtual && listaAtual !== ultimaLista) {
+
+            ultimaLista = listaAtual;
+
+            carregarUsuarios();
+            configurarEventosUsuarios();
+
+        }
+
+        if (!listaAtual) {
+            ultimaLista = null;
+        }
+
+        // Modal pode ser inserido dinamicamente
+        if (listaAtual) {
+            configurarModal();
+        }
+
+    });
+
+    observerUsuarios.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    // Página já carregada
+    const listaInicial = document.getElementById("usersList");
+
+    if (listaInicial) {
+
+        ultimaLista = listaInicial;
+
+        carregarUsuarios();
+        configurarEventosUsuarios();
+        configurarModal();
+
+    }
+
+    // =====================================
+    // API GLOBAL
+    // =====================================
+
+    window.UsersCRUD = {
+        carregar: carregarUsuarios,
+        editar: abrirEdicaoUsuario,
+        status: alternarStatusUsuario,
+        fechar: fecharModal
+    };
+
+    console.log("Users CRUD independente iniciado.");
+
+})();
+
+</script>
+
+
+<script type="module">
+import {
+  collection,
+  query,
+  orderBy,
+  onSnapshot,
+  doc,
+  updateDoc,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import { db } from "./firebase/config.js";
+
+(() => {
+  let unsubscribeNotifications = null;
+
+  function inicializarNotificacoes() {
+    const btn = document.getElementById("notificationBtn");
+    const panel = document.getElementById("notificationDropdown");
+    const close = document.getElementById("closeNotificationDropdown");
+    const list = document.getElementById("notificationList");
+    const count = document.getElementById("notificationCount");
+
+    if (!btn || !panel || !list || !count) return false;
+
+    if (btn.dataset.notificationsInitialized === "true") {
+      return true;
+    }
+
+    btn.dataset.notificationsInitialized = "true";
+
+    // MOVE O PAINEL PARA O BODY
+    document.body.appendChild(panel);
+
+    // ESTILOS DO PAINEL
+    Object.assign(panel.style, {
+      position: "fixed",
+      zIndex: "99999",
+      background: "var(--card-bg)",
+      color: "var(--text-primary)",
+      borderColor: "var(--border-color)",
+      boxShadow: "0 20px 60px rgba(0,0,0,.35)",
+      overflowY: "auto",
+      overscrollBehavior: "contain"
+    });
+
+    panel.classList.add("border", "shadow-2xl");
+
+    // POSICIONAMENTO
+    function posicionarPainel() {
+      if (window.innerWidth < 768) {
+        Object.assign(panel.style, {
+          top: "0",
+          left: "0",
+          right: "0",
+          bottom: "0",
+          width: "100%",
+          height: "100dvh",
+          maxHeight: "100dvh",
+          margin: "0",
+          borderRadius: "0"
+        });
+      } else {
+        const rect = btn.getBoundingClientRect();
+
+        const width = Math.min(420, window.innerWidth - 32);
+        const right = Math.max(16, window.innerWidth - rect.right);
+
+        Object.assign(panel.style, {
+          top: `${rect.bottom + 10}px`,
+          left: "auto",
+          right: `${right}px`,
+          bottom: "auto",
+          width: `${width}px`,
+          height: "min(600px, 80vh)",
+          maxHeight: "80vh",
+          margin: "0",
+          borderRadius: "24px"
+        });
+      }
+    }
+
+    // ABRIR
+    function abrir() {
+      posicionarPainel();
+
+      panel.classList.remove("hidden");
+      btn.setAttribute("aria-expanded", "true");
+
+      document.body.style.overflow = "hidden";
+
+      window.lucide?.createIcons();
+    }
+
+    // FECHAR
+    function fechar() {
+      panel.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+
+      document.body.style.overflow = "";
+    }
+
+    // BOTÃO PRINCIPAL
+    btn.addEventListener("click", event => {
+      event.stopPropagation();
+
+      if (panel.classList.contains("hidden")) {
+        abrir();
+      } else {
+        fechar();
+      }
+    });
+
+    // BOTÃO FECHAR
+    close?.addEventListener("click", event => {
+      event.stopPropagation();
+      fechar();
+    });
+
+    // ESC
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        fechar();
+      }
+    });
+
+    // CLIQUE FORA
+    document.addEventListener("click", event => {
+      if (panel.classList.contains("hidden")) return;
+
+      if (
+        !panel.contains(event.target) &&
+        !btn.contains(event.target)
+      ) {
+        fechar();
+      }
+    });
+
+    // REDIMENSIONAMENTO
+    window.addEventListener("resize", () => {
+      if (!panel.classList.contains("hidden")) {
+        posicionarPainel();
+      }
+    });
+
+    // FIREBASE
+    const notificationsQuery = query(
+      collection(db, "notifications"),
+      orderBy("createdAt", "desc")
+    );
+
+    unsubscribeNotifications?.();
+
+    unsubscribeNotifications = onSnapshot(
+      notificationsQuery,
+
+      snapshot => {
+        list.replaceChildren();
+
+        let unread = 0;
+
+        if (snapshot.empty) {
+          const empty = document.createElement("div");
+
+          empty.className =
+            "py-10 text-center text-sm text-[var(--text-secondary)]";
+
+          empty.textContent = "Nenhuma notificação por enquanto.";
+
+          list.appendChild(empty);
+        }
+
+        snapshot.forEach(documentSnapshot => {
+          const data = documentSnapshot.data();
+          const id = documentSnapshot.id;
+
+          if (!data.read) unread++;
+
+          // CARD
+          const card = document.createElement("div");
+
+          card.className = `
+            notification-card
+            flex items-start gap-3
+            rounded-xl border p-3
+            ${data.read ? "opacity-75" : "border-[var(--primary)]"}
+          `;
+
+          card.style.borderColor = data.read
+            ? "var(--border-color)"
+            : "var(--primary)";
+
+          card.style.background = data.read
+            ? "var(--input-bg)"
+            : "color-mix(in srgb, var(--primary) 7%, var(--card-bg))";
+
+          // CONTEÚDO
+          const content = document.createElement("button");
+
+          content.type = "button";
+          content.className = "min-w-0 flex-1 text-left";
+
+          // TÍTULO
+          const title = document.createElement("p");
+
+          title.className = "text-sm font-bold";
+          title.style.color = "var(--text-primary)";
+          title.textContent = data.title || "Nova notificação";
+
+          // MENSAGEM
+          const message = document.createElement("p");
+
+          message.className =
+            "mt-1 whitespace-pre-wrap break-words text-sm";
+
+          message.style.color = "var(--text-secondary)";
+          message.textContent = data.message || "";
+
+          // DATA
+          const date = document.createElement("p");
+
+          date.className = "mt-2 text-[11px]";
+          date.style.color = "var(--text-secondary)";
+
+          date.textContent = data.createdAt?.toDate
+            ? data.createdAt.toDate().toLocaleString("pt-BR")
+            : "Agora";
+
+          content.append(title, message, date);
+
+          // MARCAR COMO LIDA
+          content.addEventListener("click", async () => {
+            if (data.read) return;
+
+            try {
+              await updateDoc(
+                doc(db, "notifications", id),
+                { read: true }
+              );
+            } catch (error) {
+              console.error(
+                "Erro ao marcar notificação:",
+                error
+              );
+            }
+          });
+
+          // EXCLUIR
+          const deleteButton = document.createElement("button");
+
+          deleteButton.type = "button";
+          deleteButton.className =
+            "header-action flex h-9 w-9 shrink-0 items-center justify-center rounded-lg";
+
+          deleteButton.setAttribute(
+            "aria-label",
+            "Excluir notificação"
+          );
+
+          const deleteIcon = document.createElement("i");
+
+          deleteIcon.setAttribute("data-lucide", "trash-2");
+          deleteIcon.className = "h-4 w-4";
+
+          deleteButton.appendChild(deleteIcon);
+
+          deleteButton.addEventListener("click", async event => {
+            event.stopPropagation();
+
+            try {
+              await deleteDoc(
+                doc(db, "notifications", id)
+              );
+            } catch (error) {
+              console.error(
+                "Erro ao excluir notificação:",
+                error
+              );
+            }
+          });
+
+          card.append(content, deleteButton);
+          list.appendChild(card);
+        });
+
+        // CONTADOR DE NÃO LIDAS
+        count.textContent = unread > 99 ? "99+" : String(unread);
+
+        count.classList.toggle("hidden", unread === 0);
+
+        window.lucide?.createIcons();
+      },
+
+      error => {
+        console.error(
+          "Erro ao receber notificações:",
+          error
+        );
+
+        list.textContent = "Não foi possível carregar as notificações.";
+      }
+    );
+
+    return true;
+  }
+
+  // AGUARDA O HEADER DINÂMICO
+  const observer = new MutationObserver(() => {
+    if (inicializarNotificacoes()) {
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+
+  // TENTA INICIALIZAR IMEDIATAMENTE
+  inicializarNotificacoes();
+
+  // DISPONIBILIZA ENCERRAMENTO CASO NECESSÁRIO
+  window.encerrarNotificacoes = () => {
+    unsubscribeNotifications?.();
+    unsubscribeNotifications = null;
+  };
+
+})();
+</script>
+<script>
+  document.documentElement.classList.add("light");
+</script>
+
+
+
+
+</body>
+
+</html>
+ 

@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notificações Firebase</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+body {
+    background: #090909;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+.panel {
+    background: #151515;
+    border: 1px solid #292929;
+}
+.field {
+    background: #101010;
+    border: 1px solid #303030;
+    color: white;
+    outline: none;
+}
+.field:focus {
+    border-color: #555;
+}
+.notification.unread {
+    background: #202020;
+    border-left: 3px solid #2563eb;
+}
+</style>
+</head>
+
+<body class="p-5">
+
+<div class="max-w-2xl mx-auto">
+
+    <!-- CABEÇALHO -->
+    <header class="flex justify-between items-center mb-8">
+
+        <h1 class="text-xl font-semibold">
+            Notificações
+        </h1>
+
+        <!-- SINO -->
+        <div class="relative">
+
+            <button
+                id="bellButton"
+                class="relative p-3 rounded-xl bg-[#202020] hover:bg-[#303030]"
+                onclick="toggleNotifications()"
+            >
+                <i data-lucide="bell" class="w-6 h-6"></i>
+
+                <span
+                    id="notificationCount"
+                    class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center"
+                >0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAINEL DE NOTIFICAÇÕES -->
+    <section
+        id="notificationsPanel"
+        class="hidden panel rounded-xl p-4 mb-6"
+    >
+
+        <div class="flex justify-between items-center mb-4">
+
+            <h2 class="font-semibold">
+                Caixa de notificações
+            </h2>
+
+            <span
+                id="panelCount"
+                class="text-xs text-gray-400"
+            ></span>
+
+        </div>
+
+        <div
+            id="notificationsList"
+            class="space-y-2"
+        >
+            <p class="text-gray-500 text-sm">
+                Carregando notificações...
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FORMULÁRIO CRUD -->
+    <section class="panel rounded-xl p-5">
+
+        <h2 class="font-semibold mb-5" id="formTitle">
+            Criar notificação
+        </h2>
+
+        <form id="notificationForm" class="space-y-4">
+
+            <input
+                type="hidden"
+                id="notificationId"
+            >
+
+            <div>
+                <label class="text-sm text-gray-400 block mb-2">
+                    Título
+                </label>
+
+                <input
+                    id="title"
+                    type="text"
+                    required
+                    maxlength="100"
+                    placeholder="Ex: Atualização do sistema"
+                    class="field w-full rounded-lg p-3"
+                >
+            </div>
+
+            <div>
+                <label class="text-sm text-gray-400 block mb-2">
+                    Mensagem
+                </label>
+
+                <textarea
+                    id="message"
+                    required
+                    maxlength="1000"
+                    rows="4"
+                    placeholder="Digite sua notificação..."
+                    class="field w-full rounded-lg p-3 resize-none"
+                ></textarea>
+            </div>
+
+            <div class="flex gap-2">
+
+                <button
+                    type="submit"
+                    id="saveButton"
+                    class="flex-1 bg-blue-600 hover:bg-blue-700 rounded-lg p-3 font-semibold"
+                >
+                    Enviar notificação
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    onclick="cancelEdit()"
+                    class="hidden bg-gray-700 rounded-lg px-4"
+                >
+                    Cancelar
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <p
+        id="status"
+        class="text-sm text-gray-500 mt-4"
+    ></p>
+
+</div>
+
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    query,
+    orderBy,
+    onSnapshot,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// =====================================
+// FIREBASE CONFIG
+// =====================================
+
+const firebaseConfig = {
+apiKey: "AIzaSyCUdvLKNzNyqmhRuPGl3OW16QDK4G8j2-A",
+  authDomain: "engineomda.firebaseapp.com",
+  projectId: "engineomda",
+  storageBucket: "engineomda.firebasestorage.app",
+  messagingSenderId: "151196305319",
+  appId: "1:151196305319:web:f146670c5edc4cd0339882"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+// =====================================
+// ELEMENTOS
+// =====================================
+
+const form = document.getElementById("notificationForm");
+const titleInput = document.getElementById("title");
+const messageInput = document.getElementById("message");
+const notificationId = document.getElementById("notificationId");
+
+const notificationCount = document.getElementById("notificationCount");
+const notificationsPanel = document.getElementById("notificationsPanel");
+const notificationsList = document.getElementById("notificationsList");
+
+const statusElement = document.getElementById("status");
+
+const notificationsRef = collection(db, "notifications");
+
+let notifications = [];
+
+
+// =====================================
+// UTILITÁRIO DE SEGURANÇA HTML
+// =====================================
+
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+// =====================================
+// ABRIR / FECHAR SINO
+// =====================================
+
+window.toggleNotifications = function() {
+
+    notificationsPanel.classList.toggle("hidden");
+
+};
+
+
+// =====================================
+// CANCELAR EDIÇÃO
+// =====================================
+
+window.cancelEdit = function() {
+
+    form.reset();
+
+    notificationId.value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Criar notificação";
+
+    document.getElementById("saveButton").textContent =
+        "Enviar notificação";
+
+    document.getElementById("cancelButton").classList.add("hidden");
+
+};
+
+
+// =====================================
+// CRIAR / EDITAR
+// =====================================
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const id = notificationId.value;
+
+    const title = titleInput.value.trim();
+    const message = messageInput.value.trim();
+
+    if (!title || !message) return;
+
+    const saveButton = document.getElementById("saveButton");
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Salvando...";
+
+    try {
+
+        if (id) {
+
+            // EDITAR
+            await updateDoc(
+                doc(db, "notifications", id),
+                {
+                    title,
+                    message,
+                    updatedAt: serverTimestamp()
+                }
+            );
+
+            statusElement.textContent =
+                "Notificação atualizada!";
+
+        } else {
+
+            // CRIAR
+            await addDoc(notificationsRef, {
+
+                title,
+                message,
+
+                read: false,
+
+                createdAt: serverTimestamp(),
+
+                updatedAt: serverTimestamp()
+
+            });
+
+            statusElement.textContent =
+                "Notificação enviada!";
+
+        }
+
+        cancelEdit();
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusElement.textContent =
+            "Erro ao salvar notificação.";
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.textContent = notificationId.value
+            ? "Salvar alterações"
+            : "Enviar notificação";
+
+    }
+
+});
+
+
+// =====================================
+// RECEBER NOTIFICAÇÕES EM TEMPO REAL
+// =====================================
+
+const q = query(
+    notificationsRef,
+    orderBy("createdAt", "desc")
+);
+
+onSnapshot(q, (snapshot) => {
+
+    notifications = snapshot.docs.map(item => ({
+
+        id: item.id,
+        ...item.data()
+
+    }));
+
+    renderNotifications();
+
+}, (error) => {
+
+    console.error("Erro ao receber notificações:", error);
+
+    statusElement.textContent =
+        "Não foi possível carregar as notificações.";
+
+});
+
+
+// =====================================
+// ATUALIZAR CONTADOR E LISTA
+// =====================================
+
+function renderNotifications() {
+
+    const unread = notifications.filter(item => !item.read);
+
+    // CONTADOR DO SINO
+    notificationCount.textContent = unread.length;
+
+    notificationCount.classList.toggle(
+        "hidden",
+        unread.length === 0
+    );
+
+    // CONTADOR INTERNO
+    document.getElementById("panelCount").textContent =
+        `${notifications.length} notificações`;
+
+    // LISTA VAZIA
+    if (!notifications.length) {
+
+        notificationsList.innerHTML = `
+            <p class="text-gray-500 text-sm py-5 text-center">
+                Nenhuma notificação disponível.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    // RENDERIZAR
+    notificationsList.innerHTML = notifications.map(item => {
+
+        const date = item.createdAt?.toDate
+            ? item.createdAt.toDate().toLocaleString("pt-BR")
+            : "Agora";
+
+        return `
+
+            <div class="notification ${item.read ? "" : "unread"} rounded-lg p-3">
+
+                <div class="flex justify-between gap-3">
+
+                    <button
+                        class="text-left flex-1 min-w-0"
+                        onclick="readNotification('${item.id}')"
+                    >
+
+                        <div class="flex items-center gap-2">
+
+                            <span class="font-semibold text-sm">
+                                ${escapeHTML(item.title)}
+                            </span>
+
+                            ${!item.read ? `
+                                <span class="w-2 h-2 bg-blue-500 rounded-full shrink-0"></span>
+                            ` : ""}
+
+                        </div>
+
+                        <p class="text-sm text-gray-400 mt-2 whitespace-pre-wrap">
+                            ${escapeHTML(item.message)}
+                        </p>
+
+                        <span class="text-xs text-gray-600 block mt-2">
+                            ${escapeHTML(date)}
+                        </span>
+
+                    </button>
+
+                    <div class="flex flex-col gap-2">
+
+                        <button
+                            onclick="editNotification('${item.id}')"
+                            class="p-2 text-gray-400 hover:text-white"
+                            title="Editar"
+                        >
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+
+                        <button
+                            onclick="removeNotification('${item.id}')"
+                            class="p-2 text-gray-400 hover:text-red-500"
+                            title="Excluir"
+                        >
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    lucide.createIcons();
+
+}
+
+
+// =====================================
+// MARCAR COMO LIDA
+// =====================================
+
+window.readNotification = async function(id) {
+
+    try {
+
+        await updateDoc(
+            doc(db, "notifications", id),
+            {
+                read: true
+            }
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+};
+
+
+// =====================================
+// EDITAR NOTIFICAÇÃO
+// =====================================
+
+window.editNotification = function(id) {
+
+    const item = notifications.find(n => n.id === id);
+
+    if (!item) return;
+
+    notificationId.value = item.id;
+
+    titleInput.value = item.title || "";
+    messageInput.value = item.message || "";
+
+    document.getElementById("formTitle").textContent =
+        "Editar notificação";
+
+    document.getElementById("saveButton").textContent =
+        "Salvar alterações";
+
+    document.getElementById("cancelButton").classList.remove("hidden");
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+
+};
+
+
+// =====================================
+// EXCLUIR NOTIFICAÇÃO
+// =====================================
+
+window.removeNotification = async function(id) {
+
+    if (!confirm("Deseja excluir esta notificação?")) return;
+
+    try {
+
+        await deleteDoc(
+            doc(db, "notifications", id)
+        );
+
+        if (notificationId.value === id) {
+            cancelEdit();
+        }
+
+        statusElement.textContent =
+            "Notificação excluída.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusElement.textContent =
+            "Erro ao excluir notificação.";
+
+    }
+
+};
+
+
+// =====================================
+// INICIALIZAR ÍCONES
+// =====================================
+
+lucide.createIcons();
+
+</script>
+
+</body>
+</html>

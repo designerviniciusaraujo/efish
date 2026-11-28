@@ -1,61 +1,330 @@
-<div class=" xl:p-6">
 
-   
-    <div class="rounded-[28px] border border-white/10 bg-[#171717] mt-8 overflow-hidden">
+<div class="xl:p-6">
 
-    <!-- HEADER -->
+    <!-- CABEÇALHO -->
+    <div class="mt-8 overflow-hidden rounded-[28px] border border-[var(--border-color)] bg-[var(--card-bg)]">
 
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-6 border-b border-white/10 ">
+        <div class="flex flex-col gap-4 border-b border-[var(--border-color)] p-6 md:flex-row md:items-center md:justify-between">
 
-        <div>
-            <h2 class="text-2xl font-bold">
-                Usuários
-            </h2>
+            <div>
+                <h2 class="text-2xl font-bold text-[var(--text-primary)]">
+                    Usuários
+                </h2>
+                <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                    Gerencie os membros da plataforma
+                </p>
+            </div>
 
-            <p class="text-sm text-zinc-500">
-                Gerencie os membros da plataforma
-            </p>
+            <div class="flex items-center gap-2">
+                <span class="rounded-xl border border-[var(--border-color)] px-4 py-2 text-sm text-[var(--text-secondary)]">
+                    <i data-lucide="users" class="mr-2 inline h-4 w-4"></i>
+                    Gerenciamento de membros
+                </span>
+            </div>
+
         </div>
 
-        <button
-            onclick="location.href='cadastro.html'"
-            class="h-12 px-5 rounded-xl bg-[#5864be] text-white font-medium hover:opacity-90 transition">
+        <!-- LISTA -->
+        <div class="p-4">
 
-            + Novo Usuário
+            <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
-        </button>
+                <div>
+                    <h3 class="font-semibold text-[var(--text-primary)]">
+                        Todos os usuários
+                    </h3>
+                    <p class="text-xs text-[var(--text-secondary)]">
+                        Contas cadastradas no portal
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="window.carregarUsuarios?.()"
+                    class="theme-btn theme-btn-outline flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm transition">
+
+                    <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+                    Atualizar lista
+                </button>
+
+            </div>
+
+            <!-- TABELA -->
+            <div class="overflow-x-auto rounded-2xl border border-[var(--border-color)] bg-[var(--input-bg)]">
+
+                <table class="min-w-full text-left text-sm">
+
+                    <thead class="bg-[var(--table-header-bg)] text-xs uppercase text-[var(--text-secondary)]">
+                        <tr>
+                            <th class="px-6 py-4">Usuário</th>
+                            <th class="px-6 py-4">Email</th>
+                            <th class="px-6 py-4">Cargo</th>
+                            <th class="px-6 py-4">Downloads</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4 text-right">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody
+                        id="usersList"
+                        class="divide-y divide-[var(--border-color)] text-[var(--text-primary)]">
+
+                        <tr>
+                            <td colspan="6" class="p-8 text-center text-[var(--text-secondary)]">
+                                Carregando usuários...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <!-- LISTA -->
-
-    <div class="p-4 space-y-3">
- <div class="overflow-x-auto rounded-2xl border border-white/10 bg-zinc-900">
-
-    <table class="min-w-full text-sm text-left">
-
-        <thead class="bg-zinc-800 text-zinc-400 uppercase text-xs">
-
-            <tr>
-                <th class="px-6 py-4">Usuário</th>
-                <th class="px-6 py-4">Email</th>
-                <th class="px-6 py-4">Cargo</th>
-                <th class="px-6 py-4">Downloads</th>
-                <th class="px-6 py-4">Status</th>
-                <th class="px-6 py-4 text-right">Ações</th>
-            </tr>
-
-        </thead>
-
-        <tbody id="usersList" class="divide-y divide-white/10">
-
-        </tbody>
-
-    </table>
-
 </div>
+
+
+<!-- MODAL DE EDIÇÃO -->
+<div
+    id="userEditModal"
+    class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+
+    <div class="w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--card-bg)] shadow-2xl">
+
+        <!-- MODAL HEADER -->
+        <div class="flex items-center justify-between border-b border-[var(--border-color)] p-5">
+
+            <div>
+                <h3 class="text-lg font-bold text-[var(--text-primary)]">
+                    Editar usuário
+                </h3>
+                <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                    Atualize os dados e permissões da conta.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="closeUserModal"
+                class="theme-btn theme-btn-ghost rounded-lg p-2 transition">
+
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="userEditForm" class="space-y-5 p-5">
+
+            <input type="hidden" id="editUserUid">
+
+            <!-- NOME -->
+            <div>
+                <label
+                    for="editUserName"
+                    class="mb-2 block text-sm font-medium text-[var(--text-secondary)]">
+                    Nome
+                </label>
+
+                <input
+                    id="editUserName"
+                    type="text"
+                    required
+                    placeholder="Nome do usuário"
+                    class="theme-control w-full rounded-xl p-3 outline-none transition">
+            </div>
+
+            <!-- EMAIL -->
+            <div>
+                <label
+                    for="editUserEmail"
+                    class="mb-2 block text-sm font-medium text-[var(--text-secondary)]">
+                    Email
+                </label>
+
+                <input
+                    id="editUserEmail"
+                    type="email"
+                    required
+                    placeholder="email@exemplo.com"
+                    class="theme-control w-full rounded-xl p-3 outline-none transition">
+            </div>
+
+            <!-- CARGO -->
+            <div>
+                <label
+                    for="editUserRole"
+                    class="mb-2 block text-sm font-medium text-[var(--text-secondary)]">
+                    Cargo
+                </label>
+
+                <select
+                    id="editUserRole"
+                    class="theme-control w-full rounded-xl p-3 outline-none transition">
+
+                    <option value="user">Usuário</option>
+                    <option value="uploader">Uploader</option>
+                    <option value="admin">Administrador</option>
+                    <option value="sysops">SysOps</option>
+
+                </select>
+            </div>
+
+            <!-- STATUS -->
+            <div class="flex items-center justify-between rounded-xl border border-[var(--border-color)] bg-[var(--input-bg)] p-4">
+
+                <div>
+                    <p class="font-medium text-[var(--text-primary)]">
+                        Conta ativa
+                    </p>
+                    <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                        Permitir acesso à plataforma
+                    </p>
+                </div>
+
+                <label class="relative inline-flex cursor-pointer items-center">
+
+                    <input
+                        id="editUserActive"
+                        type="checkbox"
+                        class="peer sr-only">
+
+                    <span class="theme-switch-track h-6 w-11 rounded-full transition peer-checked:bg-[var(--primary)] after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5">
+                    </span>
+
+                </label>
+
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="flex justify-end gap-3 border-t border-[var(--border-color)] pt-5">
+
+                <button
+                    type="button"
+                    id="cancelUserEdit"
+                    class="theme-btn theme-btn-outline rounded-xl px-5 py-2.5 text-sm transition">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveUserEdit"
+                    class="theme-btn theme-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
 </div>
 
-</div>
+
+<!-- ESTILOS DOS COMPONENTES -->
+<style>
+    /* CONTROLES */
+    .theme-control {
+        color: var(--text-primary);
+        background-color: var(--input-bg);
+        border: 1px solid var(--border-color);
+    }
+
+    .theme-control::placeholder {
+        color: var(--text-secondary);
+        opacity: .7;
+    }
+
+    .theme-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+    }
+
+    .theme-control option {
+        color: var(--text-primary);
+        background-color: var(--card-bg);
+    }
+
+    /* BOTÃO SECUNDÁRIO */
+    .theme-btn-outline {
+        color: var(--text-primary);
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+    }
+
+    .theme-btn-outline:hover {
+        background-color: var(--input-bg);
+        border-color: var(--primary);
+    }
+
+    /* BOTÃO SEM FUNDO */
+    .theme-btn-ghost {
+        color: var(--text-secondary);
+        background-color: transparent;
+        border: 1px solid transparent;
+    }
+
+    .theme-btn-ghost:hover {
+        color: var(--text-primary);
+        background-color: var(--input-bg);
+    }
+
+    /* BOTÃO PRINCIPAL */
+    .theme-btn-primary {
+        color: #ffffff;
+        background-color: var(--primary);
+        border: 1px solid var(--primary);
+    }
+
+    .theme-btn-primary:hover {
+        filter: brightness(.9);
+    }
+
+    .theme-btn:focus-visible,
+    .theme-control:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+
+    /* SWITCH */
+    .theme-switch-track {
+        background-color: var(--border-color);
+    }
+
+    /* TRANSIÇÕES */
+    .theme-btn,
+    .theme-control,
+    .theme-switch-track {
+        transition:
+            background-color .2s ease,
+            color .2s ease,
+            border-color .2s ease,
+            box-shadow .2s ease;
+    }
+
+    /* GARANTE AS CORES DAS BORDAS NOS DOIS TEMAS */
+    html.light *,
+    html.light *::before,
+    html.light *::after,
+    html.dark *,
+    html.dark *::before,
+    html.dark *::after {
+        border-color: var(--border-color);
+    }
+
+    /* MANTÉM AS CORES DOS BOTÕES */
+    html.light .theme-btn-primary,
+    html.dark .theme-btn-primary {
+        border-color: var(--primary);
+    }
+
+    html.light .theme-btn-ghost,
+    html.dark .theme-btn-ghost {
+        border-color: transparent;
+    }
+</style>

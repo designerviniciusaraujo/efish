@@ -1,132 +1,576 @@
 
+ 
+<style>
+  /* =====================================
+     HERO — PORTAL OMDA
+  ===================================== */
 
-<!DOCTYPE html>
-<html lang="pt-BR" class="light">
+  #heroBanner {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--surface);
+    color: var(--text);
+  }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  /* IMAGEM */
+  #heroBanner .hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
 
-    <title>Theme System | Light & Dark</title>
+  /* GRADIENTE */
+  #heroBanner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        90deg,
+        var(--bg-theme) 0%,
+        color-mix(in srgb, var(--bg-theme) 92%, transparent) 28%,
+        color-mix(in srgb, var(--bg-theme) 45%, transparent) 58%,
+        transparent 100%
+      ),
+      linear-gradient(
+        0deg,
+        var(--bg-theme) 0%,
+        transparent 45%
+      );
+  }
 
-    <link rel="stylesheet" href="assets/css/theme.css">
+  /* CONTEÚDO */
+  #heroBanner .hero-content {
+ display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 128px 171PX 0;
+  }
 
-    <script src="assets/js/theme.js"></script>
+  #heroBanner .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
 
-    <script src="https://cdn.tailwindcss.com"></script>
+  #heroBanner .hero-title {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -.06em;
+  }
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  #heroBanner .hero-subtitle {
+    margin-top: 12px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-        }
+  #heroBanner .hero-description {
+    max-width: 430px;
+    margin-top: 22px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: .85;
+  }
 
-        .theme-panel {
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-        }
+  /* BOTÕES */
+  #heroBanner .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
 
-        .theme-button {
-            background: var(--primary);
-            color: white;
-            padding: 10px 16px;
-            border-radius: 9px;
-            font-weight: 600;
-        }
+  #heroBanner .hero-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+  }
 
-        .theme-button-secondary {
-            background: var(--bg-theme);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 10px 16px;
-            border-radius: 9px;
-        }
+  #heroBanner .hero-button-primary {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+  }
 
-        .theme-input {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            outline: none;
-        }
+  #heroBanner .hero-button-primary:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
 
-        .theme-input:focus {
-            border-color: var(--primary);
-        }
+  #heroBanner .hero-button-secondary {
+    color: var(--text);
+    background: var(--surface);
+  }
 
-        .theme-nav-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            border-radius: 9px;
-            color: var(--text-muted);
-        }
+  #heroBanner .hero-button-secondary:hover {
+    background: var(--surface-2);
+    border-color: var(--primary);
+  }
 
-        .theme-nav-item.active {
-            background: var(--bg-theme);
-            color: var(--text);
-        }
+  /* INDICADORES */
+  #heroBanner .hero-indicators {
+    display: flex;
+    gap: 8px;
+    margin-top: 36px;
+  }
 
-        .theme-divider {
-            border-color: var(--border);
-        }
-    </style>
-</head>
+  #heroBanner .hero-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    opacity: .45;
+  }
 
-<body>
+  #heroBanner .hero-indicator.active {
+    width: 22px;
+    border-radius: 20px;
+    background: var(--primary);
+    opacity: 1;
+  }
+
+  /* RESPONSIVO */
+  @media (max-width: 768px) {
+    #heroBanner {
+      min-height: 440px;
+      border-radius: 22px;
+    }
+
+    #heroBanner .hero-image {
+      object-position: 62% center;
+    }
+
+    #heroBanner::before {
+      background:
+        linear-gradient(
+          0deg,
+          var(--bg-theme) 0%,
+          color-mix(in srgb, var(--bg-theme) 85%, transparent) 45%,
+          color-mix(in srgb, var(--bg-theme) 15%, transparent) 100%
+        );
+    }
+
+    #heroBanner .hero-content {
+      min-height: 440px;
+      max-width: 100%;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    #heroBanner .hero-title {
+      font-size: 48px;
+    }
+
+    #heroBanner .hero-description {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    #heroBanner .hero-content {
+      padding: 20px;
+    }
+
+    #heroBanner .hero-title {
+      font-size: 40px;
+    }
+
+    #heroBanner .hero-button {
+      padding: 0 14px;
+      font-size: 12px;
+    }
+  }
+  
+  @media (min-width: 1200px) {
+
+    #box-sidebar {
+        z-index: 99;
+        height: 100vh;
+        position: fixed;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        /* Ocultar barra */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    #box-sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .area {
+        display: inherit;
+        min-height: 100vh;
+        flex-direction: row;
+    }
+
+    #user-sidebar {
+        position: absolute;
+        right: 0;
+        height: 100%;
+        top: 0;
+    }
+
+    #header {
+        position: absolute;
+    }
+}
+</style>
+ <!-- HERO MOBILE -->
+ <div class="m-hero max-w-md mx-auto p-5 hidden">
+   <div class="hero">
+     <div class="swiper heroSwiper">
+       <div class="swiper-wrapper">
+         <!-- Boruto New Generation -->
+         <div class="swiper-slide  " style="
+        background-image:url('../assets/images/bg-naruto.png');
+        background-size:contain;
+        background-position:center;
+        background-repeat:no-repeat;
+    ">
+           <div class="relative h-[460px] p-8 flex items-center">
+             <div class="absolute glow bg-yellow-300 "></div>
+             <div class="z-20 max-w-[180px] hidden">
+               <span class="inline-flex items-center gap-2 bg-white/20 text-white text-xs px-3 py-1 rounded-full">
+                 <i data-lucide="flame" class="w-4 h-4"></i> Boruto </span>
+               <h1 class="text-white text-4xl font-black mt-5"> New Generation</h1>
+               <p class="text-white/80 mt-3">Nunca desista dos seus sonhos.</p>
+               <button class="mt-7 bg-white text-violet-600 px-5 py-3 rounded-xl font-semibold flex items-center gap-2"> Assistir <i data-lucide="play"></i>
+               </button>
+             </div>
+             <img class="character absolute right-0 bottom-0 h-[92%]" src="assets/images/p-naruto.png" />
+           </div>
+         </div>
+         <!-- Boruto New Generation -->
+         <div class="swiper-slide  " style="
+        background-image:url('../assets/images/bg-boruto.png');
+        background-size:contain;
+        background-position:center;
+        background-repeat:no-repeat;
+    ">
+           <div class="relative h-[460px] p-8 flex items-center">
+             <div class="absolute glow bg-yellow-300 "></div>
+             <div class="z-20 max-w-[180px] hidden">
+               <span class="inline-flex items-center gap-2 bg-white/20 text-white text-xs px-3 py-1 rounded-full">
+                 <i data-lucide="flame" class="w-4 h-4"></i> Boruto </span>
+               <h1 class="text-white text-4xl font-black mt-5"> New Generation</h1>
+               <p class="text-white/80 mt-3">Nunca desista dos seus sonhos.</p>
+               <button class="mt-7 bg-white text-violet-600 px-5 py-3 rounded-xl font-semibold flex items-center gap-2"> Assistir <i data-lucide="play"></i>
+               </button>
+             </div>
+             <img class="character absolute right-0 bottom-0 h-[92%]" src="assets/images/p-boruto.png" />
+           </div>
+         </div>
+         <!-- Titan -->
+         <div class="swiper-slide  " style="
+        background-image:url('../assets/images/bg-titan.png');
+        background-size:contain;
+        background-position:center;
+        background-repeat:no-repeat;
+    ">
+           <div class="relative h-[460px] p-8 flex items-center">
+             <div class="absolute glow bg-yellow-300 "></div>
+             <div class="z-20 max-w-[180px] hidden">
+               <span class="inline-flex items-center gap-2 bg-white/20 text-white text-xs px-3 py-1 rounded-full">
+                 <i data-lucide="flame" class="w-4 h-4"></i> Titan </span>
+               <h1 class="text-white text-4xl font-black mt-5"> New Generation</h1>
+               <p class="text-white/80 mt-3">Nunca desista dos seus sonhos.</p>
+               <button class="mt-7 bg-white text-violet-600 px-5 py-3 rounded-xl font-semibold flex items-center gap-2"> Assistir <i data-lucide="play"></i>
+               </button>
+             </div>
+             <img class="character absolute right-0 bottom-0 h-[92%]" src="assets/images/p-titan.png" />
+           </div>
+         </div>
+       </div>
+       <div class="progress">
+         <span id="progressBar"></span>
+       </div>
+       <div class="absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-3">
+
+            <span class="h-3 w-8 rounded-full bg-[#5864be]"></span>
+            <span class="h-3 w-3 rounded-full bg-white/60"></span>
+            <span class="h-3 w-3 rounded-full bg-white/60"></span>
+            <span class="h-3 w-3 rounded-full bg-white/60"></span>
+
+        </div>
+     </div>
+   </div>
+ </div>
+ 
+ 
+  
+ 
+ 
+
+ 
+
+
+ 
 
 
 
-    <!-- LAYOUT -->
-    <div class="max-w-7xl mx-auto p-5 lg:p-8 grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-6">
+<!-- HERO -->
+<section id="heroBanner" class="hidden sm:block">
 
-       
+  <!-- IMAGEM DE FUNDO -->
+  <img
+    src="assets/images/boruto.webp"
+    alt="Boruto"
+    class="hero-image"
+  >
 
-        <!-- MAIN -->
-        <main class="space-y-6">
+  <!-- CONTEÚDO -->
+  <div class="hero-content">
 
-            <!-- TITLE -->
-            <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <span class="hero-tag">
+      <i data-lucide="flame" class="w-4 h-4"></i>
+      Destaque da semana
+    </span>
 
-                <div>
-                    <p class="text-sm text-muted mb-1">
-                        Bem-vindo de volta
-                    </p>
+    <div>
+      <h1 class="hero-title">
+        BORUTO
+      </h1>
 
-                    <h1 class="text-2xl sm:text-3xl font-bold">
-                        Onde vamos hoje?
-                    </h1>
+      <p class="hero-subtitle">
+        Naruto Next Generations
+      </p>
+    </div>
 
-                    <p class="text-sm text-muted mt-2">
-                        Teste completo do sistema de temas.
-                    </p>
-                </div>
+    <p class="hero-description">
+      Uma nova geração de ninjas está chegando.
+      Acompanhe Boruto Uzumaki em uma jornada
+      repleta de desafios, descobertas e aventuras.
+    </p>
 
-                <button class="theme-button">
-                    + Nova atividade
-                </button>
+    <!-- AÇÕES -->
+    <div class="hero-actions">
 
-            </section>
+      <a
+        href="#"
+        class="hero-button hero-button-primary"
+      >
+        <i data-lucide="play" class="w-4 h-4"></i>
+        Assistir agora
+      </a>
 
-       
-
-       
-
-
-
-
-
-        </main>
+      <a
+        href="#"
+        class="hero-button hero-button-secondary"
+      >
+        <i data-lucide="info" class="w-4 h-4"></i>
+        Mais informações
+      </a>
 
     </div>
 
-</body>
-</html>
+    <!-- INDICADORES -->
+    <div class="hero-indicators">
+      <span class="hero-indicator active"></span>
+      <span class="hero-indicator"></span>
+      <span class="hero-indicator"></span>
+      <span class="hero-indicator"></span>
+      <span class="hero-indicator"></span>
+    </div>
+
+  </div>
+</section>
+
+ <div class="grid grid-cols-1 md:grid-cols-[1fr_2fr_2fr] gap-6">
+
+    <div><!-- Coluna 1 (menor) --></div>
+
+    <div>
+
+      <div class="relative w-full max-w-xl mb-6">
+
+    <i data-lucide="search"
+       class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500">
+    </i>
+
+    <input
+        id="searchTorrents"
+        type="search"
+        placeholder="Buscar por nome, categoria, grupo ou uploader..."
+        autocomplete="off"
+        class="w-full h-14 pl-12 pr-12 rounded-2xl
+        bg-[#171717] border border-white/10
+        text-sm text-white placeholder:text-zinc-600
+        outline-none transition-all duration-200
+        hover:border-white/20
+        focus:border-blue-500/60
+        focus:ring-4 focus:ring-blue-500/10"
+    >
+
+    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-600">
+        <i data-lucide="command" class="w-4 h-4"></i>
+    </span>
+
+</div>
+<!-- =====================================
+     GOOD TORRENTS
+===================================== -->
+
+<section class="mt-8">
+
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h2 class="text-lg font-bold text-white">Good Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Torrents GOLD disponíveis</p>
+        </div>
+
+        <span id="goodTorrentCount"
+              class="text-sm font-semibold text-yellow-400">0</span>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="goodTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+<!-- =====================================
+     ÚLTIMOS TORRENTS
+===================================== -->
+
+<section class="mt-10 mb-8">
+
+    <div class="flex items-center justify-between mb-4">
+
+        <div>
+            <h2 class="text-lg font-bold text-white">Últimos Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Últimos torrents aprovados na OMDA</p>
+        </div>
+
+        <div class="flex items-center gap-4">
+
+            <span class="text-sm text-zinc-400">
+                <span id="torrentCount" class="font-bold text-white">0</span>
+                torrents
+            </span>
+
+            <button id="refreshTorrents"
+                type="button"
+                class="w-9 h-9 rounded-lg bg-[#252525] text-zinc-300 hover:bg-[#333] transition">
+                <i data-lucide="refresh-cw" class="w-4 h-4 mx-auto"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="latestTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
+
+
+    </div>
+
+    <div>
+
+
+    </div>
+
+</div>
+ 
+ 
+
+
+
+
+
+
+           
+       
