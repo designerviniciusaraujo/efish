@@ -150,3 +150,151 @@ export async function carregarTorrents() {
         return [];
     }
 }
+
+
+/* =====================================
+   BUSCA INDEPENDENTE DO HEADER
+===================================== */
+
+async function inicializarBuscaHeader() {
+
+    const input = document.getElementById("searchTorrentsHeader");
+    const results = document.getElementById("searchTorrentsResults");
+
+    // Só funciona se o campo estiver disponível
+    if (!input || !results) return;
+
+    if (input.dataset.initialized) return;
+    input.dataset.initialized = "true";
+
+    let torrents = [];
+
+    try {
+        const snapshot = await getDocs(collection(db, "torrents"));
+
+        torrents = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+    } catch (error) {
+        console.error("Erro na busca:", error);
+        return;
+    }
+
+    function pesquisar(termo) {
+
+        const texto = termo.trim().toLowerCase();
+
+        if (texto.length < 2) {
+            results.innerHTML = "";
+            results.classList.add("hidden");
+            return;
+        }
+
+        const encontrados = torrents.filter(torrent => {
+
+            const nome = String(
+                torrent.name || torrent.nome || ""
+            ).toLowerCase();
+
+            return nome.includes(texto) &&
+                torrent.status !== "rejected";
+
+        }).slice(0, 8);
+
+        if (!encontrados.length) {
+            results.innerHTML = `
+                <div class="p-4 text-sm text-zinc-500">
+                    Nenhum torrent encontrado.
+                </div>
+            `;
+        } else {
+            results.innerHTML = encontrados.map(torrent => {
+
+                const nome = escapar(
+                    torrent.name || torrent.nome || "Sem título"
+                );
+
+                const gold = [
+                    true, 1, "1", "true"
+                ].includes(torrent.gold);
+
+                return `
+                    <button
+                        type="button"
+                        data-torrent-id="${escapar(torrent.id)}"
+                        class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/5 border-b border-white/5"
+                    >
+                        <i data-lucide="film" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+
+                        <span class="flex-1 min-w-0">
+                            <span class="block text-sm text-zinc-200 truncate">
+                                ${nome}
+                            </span>
+                            <span class="text-xs text-zinc-500">
+                                ${escapar(torrent.category || torrent.tipo || "Torrent")}
+                            </span>
+                        </span>
+
+                        ${gold ? '<img src="assets/images/free.gif" class="w-8" alt="Gold">' : ""}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        results.classList.remove("hidden");
+        window.lucide?.createIcons();
+    }
+
+    input.addEventListener("input", () => {
+        pesquisar(input.value);
+    });
+
+    function abrirTorrent(id) {
+
+        if (!id) return;
+
+        localStorage.setItem("omdaTorrentSelecionado", id);
+
+        results.classList.add("hidden");
+        input.value = "";
+
+        if (typeof window.loadPage === "function") {
+            window.loadPage("detalhe");
+        }
+    }
+
+    results.addEventListener("click", event => {
+        const item = event.target.closest("[data-torrent-id]");
+
+        if (item) {
+            abrirTorrent(item.dataset.torrentId);
+        }
+    });
+
+    input.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            results.classList.add("hidden");
+        }
+
+        if (event.key === "Enter") {
+            const primeiro = results.querySelector("[data-torrent-id]");
+
+            if (primeiro) {
+                abrirTorrent(primeiro.dataset.torrentId);
+            }
+        }
+    });
+
+    document.addEventListener("click", event => {
+        if (!document.getElementById("torrentSearch")?.contains(event.target)) {
+            results.classList.add("hidden");
+        }
+    });
+}
+
+// Inicialização independente
+inicializarBuscaHeader();
+

@@ -396,6 +396,7 @@
 
       <a
         href="#"
+        data-page="detalhes"
         class="hero-button hero-button-secondary"
       >
         <i data-lucide="info" class="w-4 h-4"></i>
@@ -447,53 +448,7 @@
     </span>
 
 </div>
-<!-- =====================================
-     GOOD TORRENTS
-===================================== -->
 
-<section class="mt-8">
-
-    <div class="flex items-center justify-between mb-4">
-        <div>
-            <h2 class="text-lg font-bold text-white">Good Torrents</h2>
-            <p class="text-xs text-zinc-500 mt-1">Torrents GOLD disponíveis</p>
-        </div>
-
-        <span id="goodTorrentCount"
-              class="text-sm font-semibold text-yellow-400">0</span>
-    </div>
-
-    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
-
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[950px]">
-
-                <thead>
-                    <tr class="bg-[#252525] border-b border-white/10">
-                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
-                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
-                    </tr>
-                </thead>
-
-                <tbody id="goodTorrents">
-                    <tr>
-                        <td colspan="9" class="text-center py-8 text-zinc-500">
-                            Carregando torrents...
-                        </td>
-                    </tr>
-                </tbody>
-
-            </table>
-        </div>
-    </div>
-</section>
 <!-- =====================================
      ÚLTIMOS TORRENTS
 ===================================== -->
@@ -554,7 +509,53 @@
         </div>
     </div>
 </section>
+<!-- =====================================
+     GOOD TORRENTS
+===================================== -->
 
+<section class="mt-8">
+
+    <div class="flex items-center justify-between mb-4">
+        <div>
+            <h2 class="text-lg font-bold text-white">Good Torrents</h2>
+            <p class="text-xs text-zinc-500 mt-1">Torrents GOLD disponíveis</p>
+        </div>
+
+        <span id="goodTorrentCount"
+              class="text-sm font-semibold text-yellow-400">0</span>
+    </div>
+
+    <div class="bg-[#171717] rounded-2xl border border-white/10 overflow-hidden">
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[950px]">
+
+                <thead>
+                    <tr class="bg-[#252525] border-b border-white/10">
+                        <th class="px-5 py-4 text-left text-sm font-semibold text-zinc-400">Nome</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tipo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">↓</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-green-400">S</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-orange-400">L</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">C</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Tamanho</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Grupo</th>
+                        <th class="px-4 py-4 text-center text-sm font-semibold text-zinc-400">Uploader</th>
+                    </tr>
+                </thead>
+
+                <tbody id="goodTorrents">
+                    <tr>
+                        <td colspan="9" class="text-center py-8 text-zinc-500">
+                            Carregando torrents...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</section>
 
     </div>
 
